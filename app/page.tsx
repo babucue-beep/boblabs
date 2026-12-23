@@ -66,9 +66,9 @@ export default function HomePage() {
       }}
     >
       {/* Hero + Curiosity Entry Search Bar */}
-      <section className="mx-auto max-w-4xl px-6 pt-20 pb-20 text-center sm:pt-28 sm:pb-24">
+      <section className="mx-auto max-w-4xl px-4 pt-12 pb-14 text-center sm:px-6 sm:pt-24 sm:pb-20">
         <h1
-          className="text-4xl font-bold tracking-tight sm:text-6xl leading-[1.1]"
+          className="text-3xl font-bold tracking-tight leading-[1.12] sm:text-5xl lg:text-6xl"
           style={{
             fontFamily: 'var(--font-display)',
             color: 'var(--text-primary)',
@@ -81,7 +81,7 @@ export default function HomePage() {
           !(siteConfig.tagline as string).includes('EDITABLE_TAGLINE_PLACEHOLDER') &&
           (siteConfig.tagline as string) !== 'Tagline goes here' && (
             <p
-              className="mt-4 font-mono text-xs uppercase tracking-widest"
+              className="mt-3 font-mono text-[11px] uppercase tracking-wider sm:mt-4 sm:text-xs sm:tracking-widest"
               style={{
                 color: 'var(--accent)',
                 fontFamily: 'var(--font-mono)',
@@ -92,25 +92,34 @@ export default function HomePage() {
           )}
 
         <p
-          className="mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
+          className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed sm:mt-5 sm:text-lg"
           style={{ color: 'var(--text-secondary)' }}
         >
           {copy.hero.subheadline}
         </p>
 
         {/* Diagnostic Search Bar */}
-        <div className="mt-10">
+        <div className="mt-8 sm:mt-10">
           <ProblemRouter toneId={defaultToneId} />
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
+          <Link
+            href="/why-us"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto"
+          >
+            Why Us? — Benchmarks &amp; Comparison →
+          </Link>
         </div>
       </section>
 
       {/* Proven Solutions / Builds Grid */}
       <section
         id="builds"
-        className="mx-auto max-w-6xl scroll-mt-20 border-t px-6 py-20"
+        className="mx-auto max-w-6xl scroll-mt-20 border-t px-4 py-14 sm:px-6 sm:py-20"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
           <div>
             <h2
               className="text-2xl font-bold tracking-tight sm:text-3xl"
@@ -130,11 +139,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
           {FEATURED_BUILDS.map((build) => (
             <article
               key={build.slug}
-              className="group flex flex-col justify-between rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+              className="group flex flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] sm:p-6"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-subtle)',
@@ -223,14 +232,14 @@ export default function HomePage() {
 
       {/* Secondary Rooms: The Attic & Founder Pitch */}
       <section
-        className="mx-auto max-w-6xl border-t px-6 py-20"
+        className="mx-auto max-w-6xl border-t px-4 py-14 sm:px-6 sm:py-20"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
           {/* The Attic Card */}
           <Link
             href="/attic"
-            className="group rounded-2xl border p-8 transition hover:border-[var(--accent)]"
+            className="group rounded-2xl border p-6 transition hover:border-[var(--accent)] sm:p-8"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
@@ -268,7 +277,7 @@ export default function HomePage() {
           {/* Founder Brief / Pitch Card */}
           <Link
             href="/pitch"
-            className="group rounded-2xl border p-8 transition hover:border-[var(--accent)]"
+            className="group rounded-2xl border p-6 transition hover:border-[var(--accent)] sm:p-8"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',

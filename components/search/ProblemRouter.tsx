@@ -238,7 +238,7 @@ export function ProblemRouter({
       {/* Diagnostic Search Bar */}
       <form
         onSubmit={handleSearch}
-        className="group relative flex items-center gap-2 rounded-2xl border p-2 shadow-sm transition-all duration-200 focus-within:border-[var(--accent)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_18%,transparent)]"
+        className="group relative flex flex-col gap-2 rounded-2xl border p-2 shadow-sm transition-all duration-200 focus-within:border-[var(--accent)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_18%,transparent)] sm:flex-row sm:items-center"
         style={{
           backgroundColor: 'var(--surface)',
           borderColor: 'var(--border)',
@@ -250,32 +250,34 @@ export function ProblemRouter({
           onChange={(e) => setInputValue(e.target.value)}
           placeholder={copy.search.placeholder}
           aria-label={copy.search.placeholder}
-          className="w-full bg-transparent px-4 py-2.5 text-sm sm:text-base outline-none placeholder:text-[var(--muted-foreground)]"
+          className="w-full bg-transparent px-3.5 py-3 text-base outline-none placeholder:text-[var(--muted-foreground)] sm:px-4 sm:py-2.5"
           style={{
             color: 'var(--foreground)',
             fontFamily: 'var(--font-sans)',
           }}
         />
-        {activeQuery ? (
+        <div className="flex items-center gap-2 sm:shrink-0">
+          {activeQuery ? (
+            <button
+              type="button"
+              onClick={handleReset}
+              aria-label="Clear search query"
+              className="flex-1 rounded-xl border border-[var(--border)] px-3.5 py-2.5 font-mono text-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-elevated)] hover:text-[var(--foreground)] sm:flex-none sm:border-transparent sm:px-2.5 sm:py-2 cursor-pointer"
+            >
+              Clear
+            </button>
+          ) : null}
           <button
-            type="button"
-            onClick={handleReset}
-            aria-label="Clear search query"
-            className="shrink-0 rounded-lg px-2.5 py-2 font-mono text-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-elevated)] hover:text-[var(--foreground)] cursor-pointer"
+            type="submit"
+            className="flex-1 rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:opacity-90 active:scale-[0.98] sm:flex-none cursor-pointer"
+            style={{
+              backgroundColor: 'var(--accent)',
+              color: 'var(--accent-foreground)',
+            }}
           >
-            Clear
+            {copy.search.submitLabel}
           </button>
-        ) : null}
-        <button
-          type="submit"
-          className="shrink-0 rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:opacity-90 active:scale-[0.98] cursor-pointer"
-          style={{
-            backgroundColor: 'var(--accent)',
-            color: 'var(--accent-foreground)',
-          }}
-        >
-          {copy.search.submitLabel}
-        </button>
+        </div>
       </form>
 
       {/* Clickable Curiosity Chips */}
@@ -288,7 +290,7 @@ export function ProblemRouter({
               type="button"
               onClick={() => handleChipClick(chip.label)}
               aria-pressed={isSelected}
-              className="rounded-full border px-3.5 py-1.5 font-mono text-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--foreground)] active:translate-y-0 cursor-pointer"
+              className="min-h-9 rounded-full border px-3.5 py-1.5 font-mono text-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--foreground)] active:translate-y-0 cursor-pointer"
               style={{
                 borderColor: isSelected ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: isSelected ? 'var(--accent)' : 'var(--surface-elevated)',

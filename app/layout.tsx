@@ -7,13 +7,21 @@ import { MotionProvider } from "@/components/motion/motion-provider";
 import { BrandProvider } from "@/components/providers/BrandContext";
 import "./globals.css";
 
+function getMetadataBase(): URL {
+  try {
+    return new URL(siteConfig.url);
+  } catch {
+    return new URL("https://boblabs.vercel.app");
+  }
+}
+
 export const metadata: Metadata = {
   title: {
     default: siteConfig.seo.defaultTitle,
     template: siteConfig.seo.titleTemplate,
   },
   description: siteConfig.brand.description,
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: getMetadataBase(),
   openGraph: {
     type: siteConfig.seo.openGraphType,
     locale: siteConfig.seo.locale,
@@ -69,7 +77,7 @@ export default function RootLayout({
           <link key={href} rel="stylesheet" href={href} />
         ))}
       </head>
-      <body className="min-h-screen bg-background text-foreground antialiased">
+      <body className="min-h-screen overflow-x-hidden bg-background text-foreground antialiased">
         <MotionProvider>
           <BrandProvider>
             <div className="flex min-h-screen flex-col">
@@ -83,14 +91,14 @@ export default function RootLayout({
                     <span className="font-medium text-foreground">{siteConfig.brand.name}</span>{" "}
                     — {siteConfig.owner.displayName} ({siteConfig.owner.legalName})
                   </div>
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                     {siteConfig.socials.map((social) => (
                       <a
                         key={social.key}
                         href={social.href}
                         target={social.href.startsWith("http") ? "_blank" : undefined}
                         rel={social.href.startsWith("http") ? "noreferrer" : undefined}
-                        className="transition-colors hover:text-foreground"
+                        className="py-1 transition-colors hover:text-foreground"
                       >
                         {social.label}
                       </a>

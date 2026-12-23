@@ -1,6 +1,20 @@
 import type { ThemeId } from "@/config/themes.config";
 import type { ToneId } from "@/config/tones.config";
 
+const DEFAULT_SITE_URL = "https://boblabs.vercel.app";
+
+function resolveSiteUrl(raw?: string): string {
+  const trimmed = raw?.trim();
+  if (!trimmed || !/^https?:\/\//i.test(trimmed)) {
+    return DEFAULT_SITE_URL;
+  }
+  try {
+    return new URL(trimmed).toString().replace(/\/$/, "");
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
 export const siteConfig = {
   name: "BobLabs",
   brand: {
@@ -62,15 +76,17 @@ export const siteConfig = {
     { id: "whatsapp", key: "whatsapp", label: "WhatsApp", href: "https://wa.me/919345873163" },
     { id: "email", key: "email", label: "Email", href: "mailto:babucue@gmail.com" },
   ],
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://boblabs.in",
+  url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   nav: [
     { label: "Projects", href: "/#builds" },
+    { label: "Why Us?", href: "/why-us" },
     { label: "The Attic", href: "/attic" },
     { label: "Updates", href: "/updates" },
     { label: "Pitch", href: "/pitch" },
   ],
   navigation: [
     { label: "Projects", href: "/#builds" },
+    { label: "Why Us?", href: "/why-us" },
     { label: "The Attic", href: "/attic" },
     { label: "Updates", href: "/updates" },
     { label: "Pitch", href: "/pitch" },
