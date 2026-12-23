@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/*
+ * Four swappable BobLabs themes mirrored from config/themes.config.ts.
+ * Active theme is selected via [data-theme="..."] on <html>.
+ * Components must consume semantic classes (bg-background, bg-surface,
+ * text-foreground, text-muted-foreground, border-border, bg-accent, etc.)
+ * — never raw hex values.
+ */
+
+:root,
+[data-theme="obsidian-copper"] {
+  --background: #09090B;
+  --surface: #121216;
+  --surface-elevated: #18181D;
+  --foreground: #F4F4F5;
+  --muted: #1E1E24;
+  --muted-foreground: #A1A1AA;
+  --border: #27272A;
+  --border-strong: #3F3F46;
+  --accent: #D97706;
+  --accent-hover: #F59E0B;
+  --accent-foreground: #09090B;
+  --accent-subtle: #2A1B08;
+  --ring: #D97706;
+
+  --theme-font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --theme-font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+[data-theme="midnight-violet"] {
+  --background: #08080F;
+  --surface: #10101C;
+  --surface-elevated: #171728;
+  --foreground: #F3F2FF;
+  --muted: #1D1D31;
+  --muted-foreground: #9F9EC2;
+  --border: #262642;
+  --border-strong: #3B3B63;
+  --accent: #8B5CF6;
+  --accent-hover: #A78BFA;
+  --accent-foreground: #08080F;
+  --accent-subtle: #1F1538;
+  --ring: #8B5CF6;
+
+  --theme-font-display: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --theme-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+[data-theme="carbon-volt"] {
+  --background: #0A0A0A;
+  --surface: #141414;
+  --surface-elevated: #1C1C1C;
+  --foreground: #FAFAFA;
+  --muted: #222222;
+  --muted-foreground: #A3A3A3;
+  --border: #2B2B2B;
+  --border-strong: #404040;
+  --accent: #EAB308;
+  --accent-hover: #FACC15;
+  --accent-foreground: #0A0A0A;
+  --accent-subtle: #2B2205;
+  --ring: #EAB308;
+
+  --theme-font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --theme-font-mono: var(--font-space-mono), ui-monospace, monospace;
+}
+
+[data-theme="warm-editorial-dark"] {
+  --background: #11100E;
+  --surface: #1A1815;
+  --surface-elevated: #23201C;
+  --foreground: #F5F2EC;
+  --muted: #272420;
+  --muted-foreground: #ADA69A;
+  --border: #322E28;
+  --border-strong: #474139;
+  --accent: #E07A5F;
+  --accent-hover: #EB947C;
+  --accent-foreground: #11100E;
+  --accent-subtle: #2E1A15;
+  --ring: #E07A5F;
+
+  --theme-font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --theme-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --theme-font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  --font-space-mono: "Space Mono", ui-monospace, monospace;
+  --font-ibm-plex-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Semantic aliases */
+  --bg-canvas: var(--background);
+  --bg-surface: var(--surface);
+  --bg-surface-elevated: var(--surface-elevated);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--muted-foreground);
+  --text-muted: var(--muted-foreground);
+  --accent-soft: var(--accent-subtle);
+  --accent-contrast: var(--accent-foreground);
+  --border-subtle: var(--border);
+  --font-body: var(--theme-font-sans);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--theme-font-sans);
+  --font-display: var(--theme-font-display);
+  --font-mono: var(--theme-font-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}

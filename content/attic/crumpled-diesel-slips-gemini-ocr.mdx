@@ -1,0 +1,15 @@
+---
+title: "Notes from feeding crumpled diesel slips to Gemini OCR"
+date: "2026-12-22"
+tags: ["debug-logs", "haulix", "ocr"]
+status: "rough-idea"
+---
+
+Clean PDF invoices are easy. Real road receipts from a truck cab—thermal paper faded in the sun, folded twice, stamped sideways—are a completely different sport.
+
+What actually helped in **Haulix**:
+- Keep the Pydantic extraction schema tight: liters, rate, total, odometer, date, vendor.
+- Always pair OCR with a **sanity check** (`fuel vs. km`). A single typo in an odometer digit throws off the whole trip margin.
+- Design for mobile first—nobody is sitting at a desktop reconciling a diesel slip at 10 PM.
+
+Next rabbit hole: WhatsApp summaries so owners never even have to open a dashboard unless something looks off.

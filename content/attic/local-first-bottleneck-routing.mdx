@@ -1,0 +1,24 @@
+---
+title: "Why Local-First Search Beats Calling an LLM on Every Keystroke"
+slug: "local-first-bottleneck-routing"
+date: "2026-12-18"
+summary: "How weighted BM25-style keyword routing with MiniSearch delivers instant, zero-cost intent matching before you ever pay for an embedding API."
+tags:
+  - "architecture"
+  - "search"
+  - "performance"
+bottleneckTags:
+  - "search"
+  - "latency"
+  - "api costs"
+status: "published"
+featured: true
+---
+
+Most "AI search bars" don't actually need an LLM in the hot path. For curated portfolios, docs, and operational routing, calling a remote model per query adds 800ms of latency, API bills, and unpredictable failure modes.
+
+By indexing bottleneck keywords, project summaries, and `The Attic` tags directly into **MiniSearch** at build time, we get:
+
+- **Sub-10ms results** as the user types.
+- **Deterministic boosts** so flagship offers and case studies surface reliably.
+- **Zero API lock-in** — semantic embeddings can plug in later behind a feature flag.

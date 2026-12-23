@@ -1,0 +1,56 @@
+---
+slug: "scholara-x"
+title: "Scholara X & Co-Lab"
+tagline: "CBSE Class 10 interactive exam drills & printable cheat sheets"
+status: "Live · Expanding Co-Lab"
+category: "EdTech & Learning Systems"
+featured: true
+order: 3
+liveUrl: "https://scholara-x-g61v.vercel.app"
+stack:
+  - "Next.js"
+  - "Supabase"
+  - "Playwright"
+  - "TypeScript"
+  - "Vercel"
+keywords:
+  - "exam"
+  - "cbse"
+  - "class 10"
+  - "student"
+  - "study"
+  - "school"
+  - "tuition"
+  - "edtech"
+  - "notes"
+  - "syllabus"
+  - "cheat sheet"
+  - "drill"
+  - "quiz"
+  - "learning"
+  - "scholara"
+  - "co-lab"
+summary: "An interactive CBSE Class 10 (2026–27) learning platform covering 57 chapters across 6 subjects—built with Assertion-Reason drills, Mistake Mirror tracking, step-marking rubrics, and printable 1-page Night-Before Cheat Sheets."
+---
+
+## The Problem
+
+Most CBSE Class 10 students don’t struggle for lack of notes—they drown in passive PDFs and miss high-stakes marks on Assertion-Reason traps, step-marking rubrics, and recurring conceptual blind spots. Tuition platforms rarely give learners a tight feedback loop showing *why* they lost marks.
+
+## What I Built
+
+**Scholara X** (with its sachet-tuition spin-off concept **Co-Lab**) is a monorepo EdTech web platform built to replace passive reading with active, exam-aligned drills across **57 chapters and 6 subjects**: Mathematics (`041`), Science (`086`), Social Science (`087`), English (`184`), Tamil (`006`), and Information Technology (`402`).
+
+* **Active Exam Drills:** Case-Study Trap Trainers, Assertion-Reason drills, 72-hour revision sprints, and interactive simulations.
+* **Mistake Mirror & Step-Marking Rubrics:** Highlights exactly *"Why You Lost Marks"* instead of only displaying a final score, paired with live polls and parent digests.
+* **Printable 1-Page Night-Before Cheat Sheets:** Clean, print-ready revision summaries engineered for last-minute review.
+* **Reliability & Testing:** Backed by Supabase PostgreSQL with Row-Level Security (RLS) tests, mobile exam auto-save, seed SQL, and Playwright end-to-end tests running on GitHub Actions CI.
+* **Android Packaging Exploration:** Configured Bubblewrap (`C:\Projects\scholara-android`) to explore wrapping the web app as an Android package.
+
+## What I Learned
+
+Building a platform with 57 chapters across 6 subjects reinforced how critical automated CI checks and clear UI copy are. Plain-English hints (like `ButtonHintBubble`), clean auto-save on mobile, and strict `pnpm` + Playwright checks keep both the learner experience and deployments dependable.
+
+## Co-Lab (Separate Spin-Off Direction)
+
+Alongside Scholara X, **Co-Lab** explores a lightweight, sachet-sized tuition format aimed at making focused concept sprints accessible without heavy multi-month commitments.

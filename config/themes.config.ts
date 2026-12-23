@@ -1,0 +1,242 @@
+/**
+ * Four swappable CSS-variable themes + Google Font pairings for BobLabs.
+ * Switch `defaultThemeId` here (or via data-theme on <html>) to rebrand the
+ * entire site without editing any UI component.
+ */
+export type ThemeId =
+  | "obsidian-copper"
+  | "midnight-violet"
+  | "carbon-volt"
+  | "warm-editorial-dark";
+
+export type LogoVariantId = "wordmark" | "monogram" | "lens" | "stamp";
+
+export const LOGO_VARIANTS: Array<{
+  id: LogoVariantId;
+  label: string;
+  description: string;
+}> = [
+  {
+    id: "wordmark",
+    label: "Wordmark",
+    description: "Clean display wordmark with accent signal dot.",
+  },
+  {
+    id: "monogram",
+    label: "Monogram",
+    description: "Sharp [BL] terminal badge with subtle accent border.",
+  },
+  {
+    id: "lens",
+    label: "Curiosity Lens",
+    description: "Geometric lens mark symbolizing problem to solution.",
+  },
+  {
+    id: "stamp",
+    label: "Stacked Stamp",
+    description: "Compact BOB / LABS studio stamp for headers & decks.",
+  },
+];
+
+export interface ThemeFonts {
+  id: string;
+  label: string;
+  display: string;
+  body: string;
+  mono: string;
+  displayVar: string;
+  bodyVar: string;
+  monoVar: string;
+  googleFontsUrl: string;
+}
+
+export interface ThemeTokens {
+  background: string;
+  surface: string;
+  surfaceElevated: string;
+  foreground: string;
+  muted: string;
+  mutedForeground: string;
+  border: string;
+  borderStrong: string;
+  accent: string;
+  accentHover: string;
+  accentForeground: string;
+  accentSubtle: string;
+  ring: string;
+}
+
+export interface ThemeDefinition {
+  id: ThemeId;
+  name: string;
+  label: string;
+  tagline: string;
+  defaultLogo: LogoVariantId;
+  fonts: ThemeFonts;
+  tokens: ThemeTokens;
+}
+
+export const themesConfig = {
+  defaultThemeId: "obsidian-copper" as ThemeId,
+  storageKey: "boblabs-theme-id",
+  themes: {
+    "obsidian-copper": {
+      id: "obsidian-copper",
+      name: "Obsidian Copper",
+      label: "Obsidian Copper",
+      tagline: "Industrial precision with warm copper signal.",
+      defaultLogo: "monogram",
+      fonts: {
+        id: "obsidian-copper",
+        label: "Space Grotesk + Inter",
+        display: "Space Grotesk",
+        body: "Inter",
+        mono: "JetBrains Mono",
+        displayVar: "--font-space-grotesk",
+        bodyVar: "--font-inter",
+        monoVar: "--font-jetbrains-mono",
+        googleFontsUrl:
+          "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
+      tokens: {
+        background: "#09090B",
+        surface: "#121216",
+        surfaceElevated: "#18181D",
+        foreground: "#F4F4F5",
+        muted: "#1E1E24",
+        mutedForeground: "#A1A1AA",
+        border: "#27272A",
+        borderStrong: "#3F3F46",
+        accent: "#D97706",
+        accentHover: "#F59E0B",
+        accentForeground: "#09090B",
+        accentSubtle: "#2A1B08",
+        ring: "#D97706",
+      },
+    },
+    "midnight-violet": {
+      id: "midnight-violet",
+      name: "Midnight Violet",
+      label: "Midnight Violet",
+      tagline: "Deep midnight slate with electric violet clarity.",
+      defaultLogo: "monogram",
+      fonts: {
+        id: "midnight-violet",
+        label: "Plus Jakarta Sans + Inter",
+        display: "Plus Jakarta Sans",
+        body: "Inter",
+        mono: "Geist Mono",
+        displayVar: "--font-plus-jakarta-sans",
+        bodyVar: "--font-inter",
+        monoVar: "--font-geist-mono",
+        googleFontsUrl:
+          "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap",
+      },
+      tokens: {
+        background: "#08080F",
+        surface: "#10101C",
+        surfaceElevated: "#171728",
+        foreground: "#F3F2FF",
+        muted: "#1D1D31",
+        mutedForeground: "#9F9EC2",
+        border: "#262642",
+        borderStrong: "#3B3B63",
+        accent: "#8B5CF6",
+        accentHover: "#A78BFA",
+        accentForeground: "#08080F",
+        accentSubtle: "#1F1538",
+        ring: "#8B5CF6",
+      },
+    },
+    "carbon-volt": {
+      id: "carbon-volt",
+      name: "Carbon Volt",
+      label: "Carbon Volt",
+      tagline: "High-contrast carbon canvas with sharp volt energy.",
+      defaultLogo: "lens",
+      fonts: {
+        id: "carbon-volt",
+        label: "Syne + Manrope",
+        display: "Syne",
+        body: "Manrope",
+        mono: "Space Mono",
+        displayVar: "--font-syne",
+        bodyVar: "--font-manrope",
+        monoVar: "--font-space-mono",
+        googleFontsUrl:
+          "https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Manrope:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap",
+      },
+      tokens: {
+        background: "#0A0A0A",
+        surface: "#141414",
+        surfaceElevated: "#1C1C1C",
+        foreground: "#FAFAFA",
+        muted: "#222222",
+        mutedForeground: "#A3A3A3",
+        border: "#2B2B2B",
+        borderStrong: "#404040",
+        accent: "#EAB308",
+        accentHover: "#FACC15",
+        accentForeground: "#0A0A0A",
+        accentSubtle: "#2B2205",
+        ring: "#EAB308",
+      },
+    },
+    "warm-editorial-dark": {
+      id: "warm-editorial-dark",
+      name: "Warm Editorial Dark",
+      label: "Warm Editorial Dark",
+      tagline: "Espresso charcoal paired with terracotta editorial serif.",
+      defaultLogo: "stamp",
+      fonts: {
+        id: "warm-editorial-dark",
+        label: "Instrument Serif + Inter",
+        display: "Instrument Serif",
+        body: "Inter",
+        mono: "IBM Plex Mono",
+        displayVar: "--font-instrument-serif",
+        bodyVar: "--font-inter",
+        monoVar: "--font-ibm-plex-mono",
+        googleFontsUrl:
+          "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
+      },
+      tokens: {
+        background: "#11100E",
+        surface: "#1A1815",
+        surfaceElevated: "#23201C",
+        foreground: "#F5F2EC",
+        muted: "#272420",
+        mutedForeground: "#ADA69A",
+        border: "#322E28",
+        borderStrong: "#474139",
+        accent: "#E07A5F",
+        accentHover: "#EB947C",
+        accentForeground: "#11100E",
+        accentSubtle: "#2E1A15",
+        ring: "#E07A5F",
+      },
+    },
+  } satisfies Record<ThemeId, ThemeDefinition>,
+} as const;
+
+export const themes = themesConfig.themes;
+export const defaultThemeId = themesConfig.defaultThemeId;
+export const themeList: ThemeDefinition[] = Object.values(themesConfig.themes);
+
+export function themeToCssVars(theme: ThemeDefinition): Record<string, string> {
+  return {
+    "--bg-canvas": theme.tokens.background,
+    "--bg-surface": theme.tokens.surface,
+    "--bg-surface-elevated": theme.tokens.surfaceElevated,
+    "--text-primary": theme.tokens.foreground,
+    "--text-secondary": theme.tokens.mutedForeground,
+    "--text-muted": theme.tokens.mutedForeground,
+    "--border-subtle": theme.tokens.border,
+    "--accent": theme.tokens.accent,
+    "--accent-soft": theme.tokens.accentSubtle,
+    "--accent-contrast": theme.tokens.accentForeground,
+    "--font-display": `var(${theme.fonts.displayVar}), ui-sans-serif, system-ui, sans-serif`,
+    "--font-body": `var(${theme.fonts.bodyVar}), ui-sans-serif, system-ui, sans-serif`,
+    "--font-mono": `var(${theme.fonts.monoVar}), ui-monospace, monospace`,
+  };
+}

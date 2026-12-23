@@ -1,0 +1,60 @@
+---
+slug: "haulix"
+title: "Haulix"
+tagline: "Commercial truck fleet management & Gemini OCR"
+status: "Live · Expanding OCR & Alerts"
+category: "Logistics & Operations AI"
+featured: true
+order: 2
+stack:
+  - "Next.js"
+  - "FastAPI"
+  - "Gemini OCR"
+  - "Pydantic"
+  - "Supabase PostgreSQL"
+keywords:
+  - "fleet"
+  - "truck"
+  - "diesel"
+  - "fuel"
+  - "slip"
+  - "toll"
+  - "receipt"
+  - "lr"
+  - "bilty"
+  - "ocr"
+  - "logistics"
+  - "trip"
+  - "margin"
+  - "driver"
+  - "transport"
+summary: "Mobile-first fleet management with Gemini OCR for diesel slips, toll receipts, and LR/Bilty documents—built to give small commercial fleet operators per-trip margin clarity."
+---
+
+## The Problem
+
+Small commercial fleet operators don’t lose money on big strategic mistakes—they lose it quietly in the paperwork. Crumpled diesel slips, toll receipts, LR/Bilty documents, and driver bhatta entries pile up on WhatsApp or in gloveboxes. By the time margins are reconciled at the end of the month, fuel leakage, empty runs, and delayed billing have already eaten into the profit.
+
+## What I Built
+
+**Haulix** (which originally started under the name *Hilux*) is a web-based, mobile-first fleet operations platform designed to turn messy road documents into clean trip economics.
+
+* **Gemini OCR Receipt Pipeline:** FastAPI endpoint powered by Pydantic schemas that extracts structured line items (liters, rate, total, odometer, date, vendor) from crumpled diesel slips, toll receipts, and LR/Bilty paperwork.
+* **Fuel-vs-KM Anomaly Checks:** Automated mileage checks that flag unusual fuel consumption against logged trip distance before small leaks turn into recurring losses.
+* **Per-Trip Margin Visibility:** Mobile-friendly views stored in Supabase PostgreSQL so owners can see trip revenue versus real on-road costs quickly rather than waiting weeks.
+
+## Target Commercial Impact
+
+Built around the metrics that matter most to small fleet owners:
+* Tighter fuel spend control through receipt verification and anomaly flags
+* Fewer empty runs with clearer trip-level scheduling
+* Higher vehicle utilization
+* Faster billing-to-cash cycles by digitizing LR/Bilty paperwork at the source
+
+## What’s Next on the Roadmap
+
+* Automated WhatsApp summaries and anomaly alerts
+* FASTag and VAHAN sync
+* Document expiry tracking (insurance, permits, fitness certificates)
+* Tyre tracking and driver bhatta ledgers
+* Shareable e-POD (electronic Proof of Delivery) links

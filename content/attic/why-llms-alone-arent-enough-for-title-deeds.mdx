@@ -1,0 +1,16 @@
+---
+title: "Why LLMs alone aren’t enough for title deeds"
+date: "2026-12-23"
+tags: ["learnings", "cleardeed", "ai-architecture"]
+status: "working-note"
+---
+
+When you parse a real Tamil/English Sale Deed or Encumbrance Certificate, a confident hallucination is worse than returning nothing.
+
+Building **ClearDeed** taught me one hard rule for **ClearDeed V2**: never ask an LLM to play lawyer and parser in the same step.
+
+The cleaner split:
+1. Extract into **citation-anchored Pydantic schemas** where every field points back to the source text.
+2. Run **deterministic Python checks** on top—chain continuity, open mortgages, name consistency, short-lease flags, Form A restrictions.
+
+Boring? Maybe. Defensible? Yes.

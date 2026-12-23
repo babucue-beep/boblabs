@@ -1,0 +1,66 @@
+---
+slug: "cleardeed"
+title: "ClearDeed"
+tagline: "AI property title verification & document intelligence"
+status: "Live (Chennai) · Scoping V2 (US/UK)"
+category: "Document Intelligence & PropTech"
+featured: true
+order: 1
+liveUrl: "https://cleardeed-chennai.vercel.app"
+apiUrl: "https://cleardeed-api.onrender.com"
+stack:
+  - "FastAPI"
+  - "Gemini API"
+  - "Pydantic"
+  - "Next.js"
+  - "Supabase"
+  - "Vercel"
+  - "Render"
+keywords:
+  - "land"
+  - "property"
+  - "deed"
+  - "title"
+  - "ec"
+  - "encumbrance"
+  - "sale deed"
+  - "tslr"
+  - "patta"
+  - "chennai"
+  - "broker"
+  - "mortgage"
+  - "conveyancing"
+  - "uk"
+  - "us"
+  - "hmlr"
+  - "document"
+  - "pdf"
+summary: "AI-powered property title verification for Chennai brokers—parsing Tamil and English EC, Sale Deed, and TSLR/Patta scans into Parent-Deed chains, discrepancy flags, and PII-free share links. Now scoping ClearDeed V2 for US County and UK HMLR workflows."
+---
+
+## The Problem
+
+Verifying a property title in Tamil Nadu means wading through dense Tamil and English scans—Encumbrance Certificates (EC), Sale Deeds, and TSLR/Patta extracts. A single missed parent deed, an open mortgage, or a subtle mismatch in survey numbers can derail a transaction or expose a buyer to serious legal risk.
+
+## What I Built (ClearDeed Chennai)
+
+**ClearDeed** gives property brokers and buyers a fast, structured read on land documents before committing to a deal.
+
+* **Multilingual Document Intelligence:** Parses Tamil and English PDFs and `.docx` uploads (EC, Sale Deed, TSLR/Patta) using Gemini and FastAPI to extract structured ownership, schedule, and encumbrance data.
+* **Parent-Deed Chain Visualizer:** Maps the sequence of ownership transfers visually and flags open mortgages and chain gaps automatically.
+* **PII-Free Buyer Share Links (`/share/[token]`):** Generates expiring, privacy-safe summary links so brokers can share verification status without exposing sensitive personal details.
+* **Tamil Nadu Stamp Duty & Registration Estimator:** Built-in calculator configured with a `7% + 2%` resale default for quick deal-side math.
+* **Live Architecture:** Frontend deployed on Vercel (`cleardeed-chennai.vercel.app`), FastAPI backend on Render (`cleardeed-api.onrender.com`), with Supabase storage and keep-alive automation.
+
+## What I Learned
+
+Working with real land records made one lesson impossible to ignore: **LLMs alone are not enough for high-stakes title work.** Every extracted claim needs to be anchored back to the exact source document and page, and deterministic rule checks have to sit on top of the model output.
+
+## ClearDeed V2 (US & UK Scoping)
+
+Applying those lessons directly to international title and conveyancing workflows:
+* **Citation-Anchored Pydantic Schemas:** Structured extraction where findings tie back to source text.
+* **Deterministic Python Rule Engines:**
+  * *US County Title Checks:* Chain continuity, name consistency, open mortgage detection, and notary rules.
+  * *UK HMLR Conveyancing Checks:* Missing filed-deed flags, short-lease warnings, title-class checks, and Form A restriction rules.
+* **Validation:** Built around synthetic test packets for repeatable automated verification.

@@ -1,0 +1,53 @@
+---
+slug: "cadastral"
+title: "Chennai Cadastral Survey Pipeline"
+tagline: "Historical-to-real-time land & registry mapping"
+status: "Architecture & Pilot Corridor"
+category: "Geospatial Data & Graph Pipelines"
+featured: true
+order: 4
+stack:
+  - "PostgreSQL"
+  - "PostGIS"
+  - "Neo4j"
+  - "Python"
+keywords:
+  - "map"
+  - "gis"
+  - "survey"
+  - "cadastral"
+  - "postgis"
+  - "neo4j"
+  - "graph"
+  - "kilpauk"
+  - "purasaiwalkam"
+  - "corridor"
+  - "parcel"
+  - "tnreginet"
+  - "tslr"
+  - "geospatial"
+  - "land"
+summary: "A geospatial and graph data pipeline piloting the Kilpauk–Purasaiwalkam corridor in Chennai—connecting TSLR extracts and TNREGINET encumbrance records across PostGIS and Neo4j."
+---
+
+## The Problem
+
+Urban land records and real-time property transactions rarely speak the same language. Historical survey extracts, current parcel boundaries, and registration encumbrance histories live in separate silos—making it slow and error-prone to trace how a parcel evolved over time.
+
+## What I’m Building
+
+The **Chennai Cadastral Survey Pipeline** is an independent geospatial and graph-engineering project designed to bridge historical land records with modern parcel mapping—piloting the **Kilpauk to Purasaiwalkam corridor** in Chennai.
+
+* **Spatial Layer (PostgreSQL + PostGIS):** Stores parcel geometries, survey boundaries, and corridor coordinates so records can be queried spatially.
+* **Relationship Layer (Neo4j):** Models ownership transfers, subdivisions, and historical lineage as a graph—making multi-hop parent-to-child parcel tracing fast and inspectable.
+* **Source Integration:** Designed to ingest structured TSLR extracts alongside TNREGINET encumbrance records via repeatable Python ETL steps.
+
+## Why Separate From Other Builds
+
+While this shares conceptual territory with land-record intelligence, it is intentionally kept as its own standalone data pipeline project—focused on corridor-scale spatial/graph modeling rather than single-document broker verification.
+
+## Next Milestones
+
+* Finalize parcel-to-record normalization across the Kilpauk–Purasaiwalkam pilot dataset
+* Build a clean dark-mode corridor viewer highlighting parcel lineage changes over time
+* Benchmark graph query performance for multi-generation land splits

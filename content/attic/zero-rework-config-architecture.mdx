@@ -1,0 +1,24 @@
+---
+title: "Zero-Rework Branding: Decoupling Themes, Fonts, and Tone"
+slug: "zero-rework-config-architecture"
+date: "2026-12-20"
+summary: "A practical blueprint for swapping an entire Next.js brand identity—palette, typography, SVG logo, and copy voice—without touching a single UI component."
+tags:
+  - "design-system"
+  - "nextjs"
+  - "tailwind"
+bottleneckTags:
+  - "rebranding"
+  - "maintainability"
+  - "frontend"
+status: "published"
+featured: true
+---
+
+Hardcoding hex codes and marketing copy inside React components guarantees rework the moment positioning shifts.
+
+In **BobLabs**, every brand decision lives behind three strict boundaries:
+
+1. **`/config/themes.config.ts` + CSS variables:** Four complete palettes and Google Font pairings hot-swap via `data-theme`.
+2. **`/components/brand/LogoVariants.tsx`:** Four SVG marks inheriting `currentColor` and `accent` tokens.
+3. **`/config/tones.config.ts`:** Three distinct voice presets (`everyday`, `vc`, `builder`) consuming identical layout slots.
