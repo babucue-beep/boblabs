@@ -79,14 +79,14 @@ export const siteConfig = {
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   nav: [
     { label: "Projects", href: "/#builds" },
-    { label: "Why Us?", href: "/why-us" },
+    { label: "Why Bob", href: "/why-bob" },
     { label: "The Attic", href: "/attic" },
     { label: "Updates", href: "/updates" },
     { label: "Pitch", href: "/pitch" },
   ],
   navigation: [
     { label: "Projects", href: "/#builds" },
-    { label: "Why Us?", href: "/why-us" },
+    { label: "Why Bob", href: "/why-bob" },
     { label: "The Attic", href: "/attic" },
     { label: "Updates", href: "/updates" },
     { label: "Pitch", href: "/pitch" },

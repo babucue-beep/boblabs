@@ -105,10 +105,10 @@ export default function HomePage() {
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
           <Link
-            href="/why-us"
+            href="/why-bob"
             className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto"
           >
-            Why Us? — Benchmarks &amp; Comparison →
+            Why Bob →
           </Link>
         </div>
       </section>
