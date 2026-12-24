@@ -1,5 +1,4 @@
 import { timingSafeEqual } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -21,20 +20,81 @@ const PatchBriefSchema = z
     message: "Provide at least one field to update (status or notes).",
   });
 
-function getSupabaseAdmin() {
-  const url = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+interface SupabaseConfig {
+  url: string;
+  key: string;
+}
 
-  if (!url || !serviceRoleKey) {
+function getSupabaseConfig(): SupabaseConfig | null {
+  const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, "");
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+
+  if (!url || !key) {
     return null;
   }
 
-  return createClient(url, serviceRoleKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
+  return { url, key };
+}
+
+/**
+ * Direct PostgREST headers supporting BOTH:
+ * - New Supabase secret keys (`sb_secret_...`) via `apikey`
+ * - Legacy `service_role` JWT keys via `apikey` + `Authorization: Bearer ...`
+ */
+function buildSupabaseHeaders(key: string, prefer?: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    apikey: key,
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+
+  if (!key.startsWith("sb_secret_")) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+
+  if (prefer) {
+    headers.Prefer = prefer;
+  }
+
+  return headers;
+}
+
+interface PostgrestErrorBody {
+  message?: string;
+  details?: string | null;
+  hint?: string | null;
+  code?: string;
+  error?: string;
+}
+
+async function parseSupabaseError(response: Response): Promise<{
+  status: number;
+  error: string;
+  code?: string;
+  details?: string | null;
+  hint?: string | null;
+}> {
+  const raw = await response.text().catch(() => "");
+  let parsed: PostgrestErrorBody | null = null;
+  try {
+    parsed = raw ? (JSON.parse(raw) as PostgrestErrorBody) : null;
+  } catch {
+    parsed = null;
+  }
+
+  const message =
+    parsed?.message ||
+    parsed?.error ||
+    raw ||
+    `Supabase request failed with HTTP ${response.status}`;
+
+  return {
+    status: response.status,
+    error: message,
+    ...(parsed?.code ? { code: parsed.code } : {}),
+    ...(parsed?.details !== undefined ? { details: parsed.details } : {}),
+    ...(parsed?.hint !== undefined ? { hint: parsed.hint } : {}),
+  };
 }
 
 function authorizeControlKey(request: Request): NextResponse | null {
@@ -73,14 +133,18 @@ export async function POST(request: Request) {
     );
   }
 
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
+  const config = getSupabaseConfig();
+  if (!config) {
     return NextResponse.json(
-      { error: "Supabase credentials are not configured." },
+      {
+        error:
+          "Supabase credentials are not configured (missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY).",
+      },
       { status: 500 },
     );
   }
 
+  // Strictly match public.client_briefs columns
   const payload = {
     ref_id: parsed.data.ref_id,
     problem_text: parsed.data.problem_text,
@@ -89,20 +153,33 @@ export async function POST(request: Request) {
     notes: parsed.data.notes ?? null,
   };
 
-  const { data, error } = await supabase
-    .from("client_briefs")
-    .upsert(payload, { onConflict: "ref_id" })
-    .select()
-    .single();
+  try {
+    const endpoint = `${config.url}/rest/v1/client_briefs?on_conflict=ref_id`;
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: buildSupabaseHeaders(
+        config.key,
+        "resolution=merge-duplicates,return=representation",
+      ),
+      body: JSON.stringify(payload),
+      cache: "no-store",
+    });
 
-  if (error) {
-    return NextResponse.json(
-      { error: "Failed to save client brief." },
-      { status: 500 },
-    );
+    if (!response.ok) {
+      const errInfo = await parseSupabaseError(response);
+      console.error("[briefs][POST] Supabase error:", errInfo);
+      return NextResponse.json(errInfo, { status: response.status });
+    }
+
+    const rows = (await response.json()) as unknown[];
+    const saved = Array.isArray(rows) ? rows[0] ?? null : rows;
+    return NextResponse.json(saved, { status: 201 });
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Unexpected error contacting Supabase.";
+    console.error("[briefs][POST] Network/runtime error:", err);
+    return NextResponse.json({ error: message, status: 502 }, { status: 502 });
   }
-
-  return NextResponse.json(data, { status: 201 });
 }
 
 export async function GET(request: Request) {
@@ -111,27 +188,39 @@ export async function GET(request: Request) {
     return authError;
   }
 
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
+  const config = getSupabaseConfig();
+  if (!config) {
     return NextResponse.json(
-      { error: "Supabase credentials are not configured." },
+      {
+        error:
+          "Supabase credentials are not configured (missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY).",
+      },
       { status: 500 },
     );
   }
 
-  const { data, error } = await supabase
-    .from("client_briefs")
-    .select("*")
-    .order("created_at", { ascending: false });
+  try {
+    const endpoint = `${config.url}/rest/v1/client_briefs?select=*&order=created_at.desc`;
+    const response = await fetch(endpoint, {
+      method: "GET",
+      headers: buildSupabaseHeaders(config.key),
+      cache: "no-store",
+    });
 
-  if (error) {
-    return NextResponse.json(
-      { error: "Failed to fetch client briefs." },
-      { status: 500 },
-    );
+    if (!response.ok) {
+      const errInfo = await parseSupabaseError(response);
+      console.error("[briefs][GET] Supabase error:", errInfo);
+      return NextResponse.json(errInfo, { status: response.status });
+    }
+
+    const data = await response.json();
+    return NextResponse.json(data ?? [], { status: 200 });
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Unexpected error contacting Supabase.";
+    console.error("[briefs][GET] Network/runtime error:", err);
+    return NextResponse.json({ error: message, status: 502 }, { status: 502 });
   }
-
-  return NextResponse.json(data ?? [], { status: 200 });
 }
 
 export async function PATCH(request: Request) {
@@ -155,10 +244,13 @@ export async function PATCH(request: Request) {
     );
   }
 
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
+  const config = getSupabaseConfig();
+  if (!config) {
     return NextResponse.json(
-      { error: "Supabase credentials are not configured." },
+      {
+        error:
+          "Supabase credentials are not configured (missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY).",
+      },
       { status: 500 },
     );
   }
@@ -171,23 +263,34 @@ export async function PATCH(request: Request) {
     updates.notes = parsed.data.notes;
   }
 
-  const { data, error } = await supabase
-    .from("client_briefs")
-    .update(updates)
-    .eq("id", parsed.data.id)
-    .select()
-    .maybeSingle();
+  try {
+    const encodedId = encodeURIComponent(String(parsed.data.id));
+    const endpoint = `${config.url}/rest/v1/client_briefs?id=eq.${encodedId}`;
+    const response = await fetch(endpoint, {
+      method: "PATCH",
+      headers: buildSupabaseHeaders(config.key, "return=representation"),
+      body: JSON.stringify(updates),
+      cache: "no-store",
+    });
 
-  if (error) {
-    return NextResponse.json(
-      { error: "Failed to update client brief." },
-      { status: 500 },
-    );
+    if (!response.ok) {
+      const errInfo = await parseSupabaseError(response);
+      console.error("[briefs][PATCH] Supabase error:", errInfo);
+      return NextResponse.json(errInfo, { status: response.status });
+    }
+
+    const rows = (await response.json()) as unknown[];
+    const updated = Array.isArray(rows) ? rows[0] ?? null : rows;
+
+    if (!updated) {
+      return NextResponse.json({ error: "Brief not found." }, { status: 404 });
+    }
+
+    return NextResponse.json(updated, { status: 200 });
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Unexpected error contacting Supabase.";
+    console.error("[briefs][PATCH] Network/runtime error:", err);
+    return NextResponse.json({ error: message, status: 502 }, { status: 502 });
   }
-
-  if (!data) {
-    return NextResponse.json({ error: "Brief not found." }, { status: 404 });
-  }
-
-  return NextResponse.json(data, { status: 200 });
 }
