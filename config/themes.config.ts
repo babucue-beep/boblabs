@@ -4,6 +4,7 @@
  * entire site without editing any UI component.
  */
 export type ThemeId =
+  | "architectural-slate-cobalt"
   | "obsidian-copper"
   | "midnight-violet"
   | "carbon-volt"
@@ -77,9 +78,43 @@ export interface ThemeDefinition {
 }
 
 export const themesConfig = {
-  defaultThemeId: "obsidian-copper" as ThemeId,
+  defaultThemeId: "architectural-slate-cobalt" as ThemeId,
   storageKey: "boblabs-theme-id",
   themes: {
+    "architectural-slate-cobalt": {
+      id: "architectural-slate-cobalt",
+      name: "Architectural Slate & Cobalt",
+      label: "Architectural Slate & Cobalt",
+      tagline: "Cool mist canvas, crisp slate typography, and cobalt blue focus.",
+      defaultLogo: "monogram",
+      fonts: {
+        id: "architectural-slate-cobalt",
+        label: "Space Grotesk + Inter + JetBrains Mono",
+        display: "Space Grotesk",
+        body: "Inter",
+        mono: "JetBrains Mono",
+        displayVar: "--font-space-grotesk",
+        bodyVar: "--font-inter",
+        monoVar: "--font-jetbrains-mono",
+        googleFontsUrl:
+          "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
+      tokens: {
+        background: "#F1F5F9",
+        surface: "#FFFFFF",
+        surfaceElevated: "#FFFFFF",
+        foreground: "#0F172A",
+        muted: "#E2E8F0",
+        mutedForeground: "#475569",
+        border: "#E2E8F0",
+        borderStrong: "#CBD5E1",
+        accent: "#2563EB",
+        accentHover: "#1D4ED8",
+        accentForeground: "#FFFFFF",
+        accentSubtle: "#EFF6FF",
+        ring: "#2563EB",
+      },
+    },
     "obsidian-copper": {
       id: "obsidian-copper",
       name: "Obsidian Copper",

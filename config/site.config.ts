@@ -22,8 +22,8 @@ export const siteConfig = {
     tagline: "Applied AI Systems & Document Intelligence Studio",
     description:
       "Flagship personal brand, applied AI lab, and interactive pitch site for Ram Bob (Ramesh Babu R). Turning operational bottlenecks into shipped systems.",
-    activeTheme: "obsidian-copper" as ThemeId,
-    activeFontPairing: "obsidian-copper" as ThemeId,
+    activeTheme: "architectural-slate-cobalt" as ThemeId,
+    activeFontPairing: "architectural-slate-cobalt" as ThemeId,
     activeLogo: "monogram" as "wordmark" | "monogram" | "lens" | "stamp",
     activeTone: "everyday" as ToneId,
   },

@@ -85,8 +85,8 @@ export default function RootLayout({
 
               <main className="flex-1">{children}</main>
 
-              <footer className="border-t border-border bg-surface/50">
-                <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:px-6">
+              <footer className="border-t border-border bg-surface">
+                <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:px-6">
                   <div>
                     <span className="font-medium text-foreground">{siteConfig.brand.name}</span>{" "}
                     — {siteConfig.owner.displayName} ({siteConfig.owner.legalName})
