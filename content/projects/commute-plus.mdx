@@ -1,0 +1,88 @@
+---
+slug: "commute-plus"
+title: "Commute+"
+tagline: "Multi-App Ride Comparison & Transit Intelligence"
+status: "Live APK • Chennai"
+category: "Mobile App • Geospatial • Android APK"
+featured: true
+order: 5
+stack:
+  - "Vite"
+  - "React"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "Leaflet"
+  - "OSRM"
+  - "Open-Meteo"
+  - "Capacitor (Android APK)"
+  - "Node.js"
+metrics:
+  - label: "Android Package"
+    value: "com.boblabs.commuteplus · 15 MB APK"
+  - label: "API Key Overhead"
+    value: "Zero (OSRM + Open-Meteo + Nominatim)"
+keywords:
+  - "commute"
+  - "ride"
+  - "uber"
+  - "ola"
+  - "rapido"
+  - "namma yatri"
+  - "chennai"
+  - "auto meter"
+  - "android"
+  - "apk"
+  - "gps"
+  - "map"
+  - "weather"
+  - "surge"
+  - "leaflet"
+summary: "Standalone dark-mode Android app comparing Uber, Ola, Rapido, Namma Yatri, and the official Tamil Nadu auto meter side by side—with live weather, a 60-minute surge forecast, Group Split Mode, and Spotter Loop calibration."
+toneSummaries:
+  everyday: "Compare Uber, Ola, Rapido, Namma Yatri, and the official TN Auto Meter in one dark-mode Android app—complete with rain alerts, a 60-minute surge forecast, group fare splitting, and one-tap deep links."
+  vc: "Zero-API-key, local-first Android mobility aggregator uniting multi-platform fare estimation, weather-aware surge forecasting, and crowdsourced Spotter Loop calibration for Indian urban transit."
+  builder: "Vite + React + Capacitor Android APK with Leaflet dark tiles, OSRM driving geometry, Open-Meteo weather telemetry, Bayesian-damped localStorage calibration, and high-accuracy watchPosition GPS."
+---
+
+## English
+
+### Problem
+
+Commuters in Chennai have to juggle Uber, Ola, Rapido, and Namma Yatri manually to figure out real price differences, weather exposure, and whether surge pricing is inflated above the legal Tamil Nadu auto meter.
+
+### System
+
+A standalone, offline-capable dark-mode Android app built with Vite, React, Tailwind CSS, Leaflet maps, OSRM routing, Open-Meteo live weather, and Capacitor Geolocation. Features a 4-tab menu-driven UI (**Ride**, **Compare**, **Insights**, **Menu**), a 3-slide first-install walkthrough, exact high-accuracy GPS pin syncing, the Tamil Nadu official auto meter baseline (`₹50 / 1.8 km + ₹25/km; 1.5x night`), a 60-minute surge sparkline, a 0–100 Commute Score, Group Split Mode (1–6 riders), and a crowdsourced **Spotter Loop** for local fare calibration.
+
+* **Multi-App & TN Meter Baseline:** Uber, Ola, Rapido, and Namma Yatri compared directly against the official TN Auto Meter.
+* **Weather & 60-Min Surge Insights:** Live Open-Meteo exposure alerts paired with a leave-now vs. wait sparkline.
+* **Spotter Loop Calibration:** Crowdsourced actual fare logging in-app to gently tune future estimates per platform.
+* **Group Split Mode (1–6):** Auto-filters under-capacity vehicles, displays `₹ / person`, and shares breakdowns over WhatsApp.
+
+### Stack
+
+Vite, React, TypeScript, Tailwind CSS, Leaflet, OSRM, Open-Meteo, Capacitor (Android APK), and Node.js.
+
+### Outcome
+
+Shipped a standalone **15 MB Android APK** (`com.boblabs.commuteplus`) tested live on Xiaomi HyperOS with zero API key overhead, one-tap app deep links (Uber, Ola, Rapido, Namma Yatri), and WhatsApp fare-split sharing.
+
+---
+
+## தமிழ் (Tamil)
+
+### பிரச்சனை (Problem)
+
+சென்னையில் பயணிப்பவர்கள் Uber, Ola, Rapido, மற்றும் Namma Yatri ஆகிய செயலிகளைத் தனித்தனியாகத் திறந்து, உண்மையான கட்டண வித்தியாசம், மழை/வெயில் பாதிப்பு, மற்றும் தமிழ்நாடு அரசின் அதிகாரப்பூர்வ ஆட்டோ மீட்டர் கட்டணத்தை விட அதிக surge உள்ளதா என்பதைக் கைமுறையாகச் சரிபார்க்க வேண்டியுள்ளது.
+
+### அமைப்பு (System)
+
+Vite, React, Tailwind CSS, Leaflet வரைபடம், OSRM வழித்தடக் கணிப்பு, Open-Meteo நேரலை வானிலை, மற்றும் Capacitor Geolocation கொண்டு உருவாக்கப்பட்ட தனித்த, ஆஃப்லைன்-திறன் கொண்ட டார்க்-மோட் Android செயலி. இதில் **Ride**, **Compare**, **Insights**, **Menu** என்ற 4 தாவல்கள், முதல்-திறப்பு 3-ஸ்லைடு வழிகாட்டி, துல்லியமான GPS பின்காட்சி, TN அதிகாரப்பூர்வ ஆட்டோ மீட்டர் அளவுகோல் (`₹50 / 1.8 கி.மீ + ₹25/கி.மீ; இரவு 1.5x`), 60-நிமிட surge முன்னறிவிப்பு, 0–100 Commute Score, 1–6 பயணிகளுக்கான குழு கட்டணப் பகிர்வு (Group Split Mode), மற்றும் **Spotter Loop** அளவுத்திருத்தம் ஆகியவை உள்ளன.
+
+### தொழில்நுட்பம் (Stack)
+
+Vite, React, TypeScript, Tailwind CSS, Leaflet, OSRM, Open-Meteo, Capacitor (Android APK), Node.js.
+
+### முடிவு (Outcome)
+
+எந்தவொரு API Key செலவும் இன்றி, Xiaomi HyperOS-இல் நேரடியாகச் சோதிக்கப்பட்ட **15 MB Android APK** (`com.boblabs.commuteplus`) உருவாக்கப்பட்டது. Uber, Ola, Rapido, Namma Yatri-க்கான ஒரே-தட்டல் deep links மற்றும் WhatsApp கட்டணப் பகிர்வு வசதியுடன் செயல்படுகிறது.
