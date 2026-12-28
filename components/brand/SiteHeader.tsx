@@ -20,6 +20,10 @@ export function SiteHeader() {
     setMenuOpen(false);
   }, [pathname]);
 
+  if (pathname?.startsWith("/clearchamber")) {
+    return null;
+  }
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md">

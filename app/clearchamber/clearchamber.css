@@ -1,0 +1,45 @@
+/* Scoped visual polish for ClearChamber standalone app shell */
+.clearchamber-workspace-host > div {
+  min-height: 0 !important;
+  background-color: transparent !important;
+  color: #0f172a;
+}
+
+.clearchamber-workspace-host > div > main {
+  max-width: 100% !important;
+  padding: 2rem !important;
+}
+
+.clearchamber-workspace-host > div > footer {
+  display: none !important;
+}
+
+.clearchamber-workspace-host header {
+  border-color: #e2e8f0 !important;
+}
+
+.clearchamber-workspace-host textarea {
+  border-color: #cbd5e1 !important;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.clearchamber-workspace-host textarea:focus {
+  border-color: #0f172a !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08) !important;
+}
+
+.clearchamber-workspace-host button[type="submit"] {
+  background-color: #0f172a !important;
+}
+
+.clearchamber-workspace-host button[type="submit"]:hover:not(:disabled) {
+  background-color: #1e293b !important;
+}
+
+@media (max-width: 640px) {
+  .clearchamber-workspace-host > div > main {
+    padding: 1.25rem !important;
+  }
+}
