@@ -1,0 +1,61 @@
+{
+  "schema_version": "in_consumer_v1",
+  "jurisdiction": "India",
+  "statute": "Consumer Protection Act, 2019",
+  "limitation": {
+    "years": 2,
+    "note": "Complaint must ordinarily be filed within 2 years from the date on which the cause of action arose.",
+    "citation": "Consumer Protection Act, 2019, Section 69"
+  },
+  "commissions": [
+    {
+      "level": "District Commission (DCDRC)",
+      "value_paid_threshold": "Up to ₹50 lakh",
+      "citation": "Section 34(1), read with 2021 Jurisdiction Rules"
+    },
+    {
+      "level": "State Commission (SCDRC)",
+      "value_paid_threshold": "Above ₹50 lakh and up to ₹2 crore",
+      "citation": "Section 47(1)(a)(i), read with 2021 Jurisdiction Rules"
+    },
+    {
+      "level": "National Commission (NCDRC)",
+      "value_paid_threshold": "Above ₹2 crore",
+      "citation": "Section 58(1)(a)(i), read with 2021 Jurisdiction Rules"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "invoice_proof",
+      "label": "Invoice, receipt, or payment proof (value paid for goods/services)",
+      "required": true
+    },
+    {
+      "id": "written_notice",
+      "label": "Prior written complaint or legal notice sent to the opposite party",
+      "required": true
+    },
+    {
+      "id": "timeline",
+      "label": "Chronological summary of defects, deficiency, and dates",
+      "required": true
+    },
+    {
+      "id": "relief_claimed",
+      "label": "Exact refund, replacement, repair, or compensation requested",
+      "required": true
+    }
+  ],
+  "trigger_keywords": [
+    "deficiency in service",
+    "unfair trade practice",
+    "defective goods",
+    "refund",
+    "consumer commission",
+    "dcdrc",
+    "scdrc",
+    "ncdrc",
+    "e-daakhil",
+    "legal notice"
+  ]
+}

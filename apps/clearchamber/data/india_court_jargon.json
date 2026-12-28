@@ -1,0 +1,128 @@
+[
+  {
+    "term": "vaidha",
+    "aliases": ["next date", "next hearing", "date of hearing", "adjourned to", "posted to", "matter listed on"],
+    "category": "Hearing & Schedule",
+    "severity": "action",
+    "plain_english": "The next scheduled court hearing date when you or your advocate must appear or track the order.",
+    "b2b_note": "Calendar deadline with appearance/filing readiness check prior to cause-list publication.",
+    "citation": "CPC Order XVII (Adjournments); High Court Civil Rules of Practice"
+  },
+  {
+    "term": "vakalatnama",
+    "aliases": ["vakalath", "memo of appearance"],
+    "category": "Representation",
+    "severity": "action",
+    "plain_english": "The signed letter authorizing a specific advocate to appear and argue in court on your behalf.",
+    "b2b_note": "Executed authority instrument required on record before filing pleadings or advancing arguments.",
+    "citation": "CPC Order III Rule 4"
+  },
+  {
+    "term": "show cause notice",
+    "aliases": ["scn", "notice to show cause"],
+    "category": "Notice",
+    "severity": "urgent",
+    "plain_english": "An official warning asking you to explain in writing why a penalty or adverse order should not be passed against you.",
+    "b2b_note": "Mandatory reply window; failure to respond risks ex parte determination or adverse regulatory action.",
+    "citation": "Principles of Natural Justice (Audi Alteram Partem)"
+  },
+  {
+    "term": "ex parte",
+    "aliases": ["ex-parte", "set ex parte"],
+    "category": "Order",
+    "severity": "urgent",
+    "plain_english": "A hearing or court order passed in your absence because you or your lawyer did not appear on time.",
+    "b2b_note": "Triggers immediate limitation clock to apply for setting aside the order/decree.",
+    "citation": "CPC Order IX Rules 6, 7 & 13"
+  },
+  {
+    "term": "adjournment",
+    "aliases": ["adjourned", "pass over", "time granted"],
+    "category": "Hearing & Schedule",
+    "severity": "info",
+    "plain_english": "The hearing has been postponed to a later date. Always note the next date (vaidha) so you do not miss it.",
+    "b2b_note": "Track adjournment count and reasons; repeated requests may attract costs.",
+    "citation": "CPC Order XVII Rule 1"
+  },
+  {
+    "term": "summons",
+    "aliases": ["court summons", "dasti summons"],
+    "category": "Notice",
+    "severity": "urgent",
+    "plain_english": "An official court order telling you a case has been filed against you and giving you a date to appear or respond.",
+    "b2b_note": "Service date establishes the statutory window for written statement filing.",
+    "citation": "CPC Order V; BNSS Sections 63–71"
+  },
+  {
+    "term": "stay order",
+    "aliases": ["interim stay", "status quo", "stay granted"],
+    "category": "Order",
+    "severity": "info",
+    "plain_english": "A temporary court order pausing enforcement or freezing the current situation until the court decides the issue.",
+    "b2b_note": "Monitor expiry/extension dates on every listing to avoid automatic vacation of interim protection.",
+    "citation": "CPC Order XXXIX Rules 1–2; Article 226/227"
+  },
+  {
+    "term": "injunction",
+    "aliases": ["temporary injunction", "permanent injunction", "ad-interim injunction"],
+    "category": "Order",
+    "severity": "urgent",
+    "plain_english": "A court order stopping someone from doing a specific act (like selling property or shutting access) or requiring them to do it.",
+    "b2b_note": "Strict compliance required; breach exposes party to disobedience/contempt proceedings.",
+    "citation": "Specific Relief Act, 1963 ss. 36–42; CPC Order XXXIX"
+  },
+  {
+    "term": "affidavit",
+    "aliases": ["sworn affidavit", "counter affidavit", "rejoinder"],
+    "category": "Filing",
+    "severity": "action",
+    "plain_english": "A written statement of facts that you sign and swear is true before a notary or oath commissioner.",
+    "b2b_note": "Verify verification clause, annexure markings, and notarization before e-filing/registry filing.",
+    "citation": "CPC Order XIX Rules 1–3; Bharatiya Sakshya Adhiniyam, 2023"
+  },
+  {
+    "term": "caveat",
+    "aliases": ["caveat petition"],
+    "category": "Filing",
+    "severity": "info",
+    "plain_english": "A precautionary notice filed in court asking not to pass any urgent order against you without hearing you first.",
+    "b2b_note": "Valid for 90 days from lodging unless renewed; ensure notice of caveat is served on expected applicant.",
+    "citation": "CPC Section 148A"
+  },
+  {
+    "term": "execution petition",
+    "aliases": ["e.p.", "ep ", "decree execution"],
+    "category": "Enforcement",
+    "severity": "urgent",
+    "plain_english": "A follow-up filing asking the court to actually enforce a final judgment or recover money awarded to you.",
+    "b2b_note": "Verify limitation period (12 years for money/civil decrees) and attachable asset schedule.",
+    "citation": "CPC Order XXI; Limitation Act, 1963 Art. 136"
+  },
+  {
+    "term": "interlocutory application",
+    "aliases": ["i.a.", "ia ", "miscellaneous petition"],
+    "category": "Filing",
+    "severity": "info",
+    "plain_english": "A short request filed during an ongoing case to ask the judge for a temporary order before the final decision.",
+    "b2b_note": "Track IA numbering separately from main suit/OP to prevent missed counter-filing dates.",
+    "citation": "CPC Order XXXIX / High Court Practice Rules"
+  },
+  {
+    "term": "decree",
+    "aliases": ["final decree", "preliminary decree"],
+    "category": "Order",
+    "severity": "action",
+    "plain_english": "The court's formal written decision defining who won and exactly what relief or payment must be given.",
+    "b2b_note": "Distinguish decree date from judgment date for appeal limitation and certified copy procurement.",
+    "citation": "CPC Section 2(2)"
+  },
+  {
+    "term": "bailable warrant",
+    "aliases": ["non-bailable warrant", "nbw", "bw "],
+    "category": "Criminal",
+    "severity": "urgent",
+    "plain_english": "An order directing police to secure your appearance in court. Treat immediately with an advocate.",
+    "b2b_note": "Immediate recall/surrender application workflow recommended prior to execution.",
+    "citation": "BNSS Sections 72–82"
+  }
+]
