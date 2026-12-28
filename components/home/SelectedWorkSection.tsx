@@ -28,10 +28,35 @@ interface ProjectShowcaseItem {
   stack: string[];
   blueprint: string[];
   liveUrl?: string;
+  appRoute?: string;
   apkUrl?: string;
 }
 
 const SELECTED_PROJECTS: ProjectShowcaseItem[] = [
+  {
+    id: "clearchamber",
+    title: "ClearChamber",
+    status: "Live · B2C & B2B",
+    category: "Legal Simulation & Prep",
+    before:
+      "Citizens and junior advocates lose hours decoding dense court notices, adjournment slang, and deadline risks across fragmented PDFs.",
+    after:
+      "Zero-token local detection translates legal jargon, flags the next hearing date, and unlocks a review-gated prep summary and courtroom outline.",
+    overview:
+      "Dual-mode legal prep workspace offering a plain-English Citizen Notice Reader (/clearchamber) and a structured B2B Firm workspace (/clearchamber/firm) with deterministic pack citations and single-round simulation outlines.",
+    outcomes: [
+      "Runs zero-token local jargon and next-vaidha date detection before any AI step.",
+      "Supports both Citizen Notice Prep (b2c_citizen) and Firm Triage (b2b_firm) modes.",
+      "Enforces a human-review confirmation gate before exporting prep summaries.",
+    ],
+    stack: ["Next.js", "TypeScript", "Zod", "Tailwind CSS", "Deterministic Rules"],
+    blueprint: [
+      "Client-side local detectJargon() matcher anchored to Indian court terminology and IN-CPA-2019 consumer rules.",
+      "Dedicated /clearchamber (B2C) and /clearchamber/firm (B2B) routes sharing a single ClearChamberWorkspace component.",
+      "Server-side /api/simulate endpoint returning deterministic Plaintiff, Defense, and Bench courtroom outlines.",
+    ],
+    appRoute: "/clearchamber",
+  },
   {
     id: "cleardeed",
     slug: "cleardeed",
@@ -395,6 +420,14 @@ export function SelectedWorkSection() {
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   Download APK
                 </a>
+              ) : project.appRoute ? (
+                <Link
+                  href={project.appRoute}
+                  className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition hover:text-foreground"
+                >
+                  Open app
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               ) : project.liveUrl ? (
                 <a
                   href={project.liveUrl}
@@ -621,7 +654,15 @@ export function SelectedWorkSection() {
                     Download Android APK
                   </a>
                 ) : null}
-                {selected.liveUrl ? (
+                {selected.appRoute ? (
+                  <Link
+                    href={selected.appRoute}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition hover:bg-accent-hover"
+                  >
+                    Open workspace
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                ) : selected.liveUrl ? (
                   <a
                     href={selected.liveUrl}
                     target="_blank"
