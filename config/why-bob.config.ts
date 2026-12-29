@@ -18,24 +18,24 @@ export interface DeliverableRow {
 
 export const whyBobConfig = {
   badge: "Why Bob?",
-  headline: "One builder. Production code. Zero pilot purgatory.",
+  headline: "I don't build generic AI chatbots.",
   subheadline:
-    "I'm Ram Bob (Ramesh Babu R), an Applied AI Systems Architect in Chennai. I pair 27+ years of financial risk discipline with direct full-stack execution—turning messy document and operations bottlenecks into working software you actually own.",
+    "Coming from quantitative trading under strict drawdown limits, I build auditable, failure-aware AI systems for industries where mistakes are expensive.",
   pillars: [
     {
-      title: "Deployed Software, Not Decks",
+      title: "Legal & Property Intelligence",
       description:
-        "No outsourced handoffs or endless workshops. I design, write, test, and ship the actual system end to end.",
+        "ClearChamber (dual B2B/B2C adversarial legal simulation) and ClearDeed (bilingual Tamil/English title deed intelligence) anchor our flagship high-stakes pillar.",
     },
     {
       title: "Audit-Grade Guardrails",
       description:
-        "LLMs extract; deterministic SQL rules, Pydantic schemas, and human-in-the-loop reviews verify before anything commits.",
+        "LLMs extract and draft; deterministic SQL rules, Pydantic schemas, and strict Human-in-the-Loop review gates verify before anything leaves the workspace.",
     },
     {
       title: "Full Ownership & Zero Lock-In",
       description:
-        "Cloud hosting, databases, and API keys stay directly in your accounts from day one—with clean handoff and documentation.",
+        "Cloud hosting, databases, and API keys stay directly in your accounts from day one—with clean handoff across Haulix, Scholara X & Co-Lab, Chennai Cadastral Survey Pipeline, and MRRSP Culinary Works.",
     },
   ],
   workflowTitle: "3-Step Workflow",
@@ -94,7 +94,7 @@ export const whyBobConfig = {
   ] satisfies DeliverableRow[],
   proofTitle: "Proof of Work",
   proofSubtitle:
-    "Real systems shipped and piloted across document intelligence, logistics, EdTech, and geospatial data.",
+    "ClearChamber + ClearDeed (Legal & Property Intelligence), Haulix (fleet expense & mileage leakage control), Scholara X & Co-Lab (57-chapter CBSE Class 10 platform), Chennai Cadastral Survey Pipeline (Kilpauk–Purasaiwalkam PostGIS + Neo4j land mapping), and MRRSP Culinary Works.",
   cta: {
     heading: "Ready to scope your bottleneck?",
     body: "Send a short note with the workflow slowing your team down—no deck required. I reply directly with scope, timeline, and next steps.",

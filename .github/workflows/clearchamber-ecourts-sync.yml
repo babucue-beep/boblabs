@@ -1,0 +1,77 @@
+name: ClearChamber eCourts EOD Sync (7:00 PM IST)
+
+on:
+  schedule:
+    # 13:30 UTC = 19:00 IST (7:00 PM IST), Monday through Saturday
+    - cron: '30 13 * * 1-6'
+  # Allows manual test runs from the GitHub Actions tab
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ecourts-eod-sync
+  cancel-in-progress: false
+
+jobs:
+  trigger-ecourts-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      API_BASE_URL: ${{ secrets.CLEARCHAMBER_API_URL }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+
+    steps:
+      - name: Validate secrets
+        run: |
+          if [ -z "$API_BASE_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Error: CLEARCHAMBER_API_URL or CRON_SECRET is not set in repository secrets."
+            exit 1
+          fi
+
+      - name: Warm up Render instance via /health
+        run: |
+          BASE_URL="${API_BASE_URL%/}"
+          HEALTH_URL="${BASE_URL}/health"
+
+          echo "Pinging $HEALTH_URL to wake up the service..."
+
+          # Retry up to 4 times with 15s delay to handle Render free-tier cold starts
+          curl -sfS \
+            --retry 4 \
+            --retry-delay 15 \
+            --retry-all-errors \
+            --connect-timeout 30 \
+            --max-time 60 \
+            "$HEALTH_URL"
+
+          echo ""
+          echo "Service is awake and healthy."
+
+      - name: Trigger FastAPI /api/cron/ecourts-sync
+        run: |
+          BASE_URL="${API_BASE_URL%/}"
+          ENDPOINT="${BASE_URL}/api/cron/ecourts-sync"
+
+          echo "Calling $ENDPOINT ..."
+
+          HTTP_RESPONSE=$(curl -sS -w "\n%{http_code}" \
+            --retry 2 \
+            --retry-delay 15 \
+            --retry-all-errors \
+            --connect-timeout 30 \
+            --max-time 120 \
+            -X POST "$ENDPOINT" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Content-Type: application/json")
+
+          HTTP_BODY=$(echo "$HTTP_RESPONSE" | sed '$d')
+          HTTP_STATUS=$(echo "$HTTP_RESPONSE" | tail -n1)
+
+          echo "HTTP Status: $HTTP_STATUS"
+          echo "Response Body: $HTTP_BODY"
+
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "Cron sync failed with HTTP status $HTTP_STATUS"
+            exit 1
+          fi

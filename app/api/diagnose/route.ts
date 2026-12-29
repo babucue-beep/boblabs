@@ -201,6 +201,7 @@ export async function POST(request: Request) {
     "- Design around real software mechanisms: OCR and document parsing, strict structured schemas, automated workflows, deterministic validation rules, database syncing, and clean web dashboards with human-in-the-loop review.",
     "- When relevant (never force it if unrelated), briefly reference one matching shipped BobLabs build:",
     "  * ClearDeed (Tamil/English property deed & encumbrance parsing)",
+    "  * ClearChamber (multi-agent adversarial legal simulation, court-language triage & human-in-the-loop review gates)",
     "  * Haulix (fleet management & receipt/diesel-slip OCR)",
     "  * Scholara X & Co-Lab (exam/study portals & interactive drills)",
     "  * Chennai Cadastral Survey Pipeline (geospatial land record mapping with PostGIS & Neo4j)",
