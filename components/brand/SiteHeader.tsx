@@ -6,22 +6,20 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
-import { useLocale } from "@/components/providers/LocaleContext";
 import { WorkspaceDrawer } from "@/components/workspace/WorkspaceDrawer";
 
 const DRAWER_LINKS = [
-  { label: "Shipped Systems", labelTa: "வெளியிட்ட அமைப்புகள்", href: "/#systems" },
-  { label: "Start a Brief", labelTa: "திட்ட சுருக்கம் தொடங்க", href: "/#diagnose" },
-  { label: "Why Bob", labelTa: "ஏன் பாப்?", href: "/why-bob" },
-  { label: "ClearChamber", labelTa: "ClearChamber", href: "/clearchamber" },
-  { label: "The Attic", labelTa: "குறிப்புகள்", href: "/attic" },
-  { label: "Updates", labelTa: "புதுப்பிப்புகள்", href: "/updates" },
-  { label: "Pitch", labelTa: "தொடர்புக்கு", href: "/pitch" },
+  { label: "Shipped Systems", href: "/#systems" },
+  { label: "Start a Brief", href: "/#diagnose" },
+  { label: "Why Bob", href: "/why-bob" },
+  { label: "ClearChamber", href: "/clearchamber" },
+  { label: "The Attic", href: "/attic" },
+  { label: "Updates", href: "/updates" },
+  { label: "Pitch", href: "/pitch" },
 ] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { locale, toggleLocale } = useLocale();
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [workspaceOpen, setWorkspaceOpen] = React.useState(false);
 
@@ -44,46 +42,38 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Minimal floating top-left wordmark — NO fixed full-width header bar */}
-      <Link
-        href="/"
-        aria-label={siteConfig.brand.name}
-        onClick={() => setMenuOpen(false)}
-        className="fixed left-5 top-5 z-40 inline-flex items-center gap-2 rounded-full border border-[rgba(255,224,194,0.10)] bg-[rgba(38,13,20,0.55)] px-3.5 py-2 backdrop-blur-[12px] transition-colors hover:border-[rgba(232,122,62,0.5)] sm:left-7 sm:top-6"
-      >
-        <span
-          className="h-2 w-2 rounded-full bg-[#2DD4A0] shadow-[0_0_10px_rgba(45,212,160,0.65)]"
-          aria-hidden="true"
-        />
-        <span className="font-display text-sm font-semibold tracking-[-0.02em] text-[#F8F1EA]">
-          BobLabs
-        </span>
-      </Link>
-
-      {/* Minimal floating top-right [EN / தமிழ்] toggle + ≡ MENU pill */}
-      <div className="fixed right-5 top-5 z-40 flex items-center gap-2 sm:right-7 sm:top-6">
-        <button
-          type="button"
-          onClick={toggleLocale}
-          aria-label="Toggle language between English and Tamil"
-          className="inline-flex h-9 items-center rounded-full border border-[rgba(255,224,194,0.10)] bg-[rgba(38,13,20,0.55)] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#B89EA5] backdrop-blur-[12px] transition-colors hover:border-[rgba(232,122,62,0.5)] hover:text-[#F8F1EA]"
+      {/* Non-fixed floating top row — zero persistent bar while scrolling */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-start justify-between px-6 pt-6 md:px-10">
+        {/* Bold flagship wordmark */}
+        <Link
+          href="/"
+          aria-label={siteConfig.brand.name}
+          onClick={() => setMenuOpen(false)}
+          className="pointer-events-auto group inline-flex flex-col items-start focus:outline-none"
         >
-          <span className={locale === "en" ? "text-[#F8F1EA]" : "text-[#B89EA5]"}>
-            EN
+          <span className="inline-flex items-center gap-2.5 leading-none">
+            <span className="font-display text-2xl font-bold tracking-[-0.04em] sm:text-3xl md:text-[2.1rem]">
+              <span className="text-[#F8F1EA]">BOB</span>
+              <span className="text-[#E87A3E]">LABS</span>
+            </span>
+            <span
+              className="h-2 w-2 rounded-full bg-[#2DD4A0] shadow-[0_0_10px_rgba(45,212,160,0.65)] transition-transform group-hover:scale-110"
+              aria-hidden="true"
+            />
           </span>
-          <span className="mx-1.5 text-[rgba(255,224,194,0.28)]">/</span>
-          <span className={locale === "ta" ? "text-[#E87A3E]" : "text-[#B89EA5]"}>
-            தமிழ்
+          <span className="mt-1 hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#B89EA5] md:block">
+            APPLIED AI STUDIO
           </span>
-        </button>
+        </Link>
 
+        {/* Minimal floating top-right ≡ MENU pill */}
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
           aria-expanded={menuOpen}
           aria-controls="boblabs-nav-drawer"
           aria-label="Open navigation menu"
-          className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-[rgba(255,224,194,0.10)] bg-[rgba(38,13,20,0.55)] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#F8F1EA] backdrop-blur-[12px] transition-colors hover:border-[#E87A3E]/60 hover:text-[#E87A3E]"
+          className="pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[rgba(255,224,194,0.12)] bg-[rgba(38,13,20,0.55)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#F8F1EA] backdrop-blur-[12px] transition-colors hover:border-[#E87A3E]/60 hover:text-[#E87A3E]"
         >
           <Menu className="h-3.5 w-3.5 text-[#E87A3E]" aria-hidden="true" />
           <span>MENU</span>
@@ -151,7 +141,7 @@ export function SiteHeader() {
                             0{idx + 1}
                           </span>
                           <span className="font-display text-xl font-semibold tracking-[-0.02em]">
-                            {locale === "ta" ? item.labelTa : item.label}
+                            {item.label}
                           </span>
                         </span>
                         <ArrowUpRight
@@ -173,7 +163,7 @@ export function SiteHeader() {
                   }}
                   className="w-full rounded-full border border-[rgba(255,224,194,0.14)] bg-[rgba(38,13,20,0.65)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F8F1EA] transition-colors hover:border-[#E87A3E]/60 hover:text-[#E87A3E]"
                 >
-                  {locale === "ta" ? "விரைவு பணித்தளம் திற" : "Open Quick Workspace"}
+                  Open Quick Workspace
                 </button>
                 <p className="font-mono text-[11px] tracking-wide text-[#B89EA5]">
                   Chennai, India · IST–GST Overlap
