@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { useLocale } from "@/components/providers/LocaleContext";
 
 interface SystemEntry {
   index: string;
@@ -15,6 +14,7 @@ interface SystemEntry {
   system: string;
   stack: string[];
   outcome: string;
+  accent: "orange" | "mint";
   href?: string;
   external?: boolean;
   secondaryHref?: string;
@@ -27,6 +27,7 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     name: "ClearChamber",
     status: "Live",
     category: "Legal & Property Intelligence",
+    accent: "orange",
     problem:
       "Chambers and citizens face high procedural risk across dense statutory codes and regional court wording like vaidha; generic chatbots hallucinate citations.",
     system:
@@ -44,6 +45,7 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     name: "ClearDeed",
     status: "Live",
     category: "Document Intelligence · PropTech",
+    accent: "mint",
     problem:
       "Brokers spend hours reading thick Tamil and English property deeds, risking missed open mortgages or broken parent-deed chains.",
     system:
@@ -61,6 +63,7 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     name: "Haulix",
     status: "Live",
     category: "Fleet Operations · OCR",
+    accent: "mint",
     problem:
       "Faded diesel slips, toll receipts, and trip notes pile up on WhatsApp, hiding fuel leakage and real per-trip profit until month-end.",
     system:
@@ -77,6 +80,7 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     name: "Scholara X & Co-Lab",
     status: "Live",
     category: "EdTech · Eval Workflows",
+    accent: "orange",
     problem:
       "CBSE Class 10 students drown in passive PDFs without seeing why they lose marks on Assertion-Reason traps and step-marking rubrics.",
     system:
@@ -94,6 +98,7 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     name: "Commute+",
     status: "Live",
     category: "Mobile App · Geospatial",
+    accent: "orange",
     problem:
       "Commuters in Chennai jump across Uber, Ola, Rapido, and Namma Yatri manually to compare surge pricing, rain exposure, and the official TN auto meter.",
     system:
@@ -110,6 +115,7 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     name: "MRRSP Culinary Works",
     status: "Live",
     category: "Operations · F&B Consultancy",
+    accent: "mint",
     problem:
       "Recipe costing, kitchen planning, and client consultancy deliverables were fragmented across disconnected spreadsheets and manual templates.",
     system:
@@ -124,13 +130,10 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
 ];
 
 export function ShippedSystemsSection() {
-  const { locale } = useLocale();
-  const isTa = locale === "ta";
-
   return (
     <section
       id="systems"
-      className="relative mx-auto w-full max-w-6xl scroll-mt-12 px-5 py-20 sm:px-8 sm:py-28"
+      className="relative mx-auto w-full max-w-6xl scroll-mt-12 px-6 py-20 md:px-10 sm:py-28"
     >
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -139,136 +142,152 @@ export function ShippedSystemsSection() {
         transition={{ duration: 0.45, ease: "easeOut" }}
         className="mb-12 max-w-2xl sm:mb-14"
       >
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#E87A3E]">
-          {isTa ? "வெளியிட்ட அமைப்புகள் · 01–06" : "Shipped Systems · 01–06"}
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#00F0A8]">
+          Shipped Systems · 01–06
         </p>
-        <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[#F8F1EA] sm:text-4xl">
-          {isTa
-            ? "சிக்கலிலிருந்து நேரடி செயல்பாட்டு அமைப்பு வரை."
-            : "Problem, system, stack, and shipped outcome."}
+        <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[#F8FAFC] sm:text-5xl">
+          Built to run in production.
         </h2>
-        <p className="mt-3 text-base leading-[1.65] text-[#B89EA5]">
-          {isTa
-            ? "உண்மையான ஆவணங்கள் மற்றும் அன்றாடப் பணிகளுக்காக உருவாக்கப்பட்டு இயக்கத்தில் உள்ள ஆறு நேரடி அமைப்புகள்."
-            : "Six production systems built for messy real-world records, daily operations, and verifiable accuracy—no slideware."}
+        <p className="mt-3 text-base leading-[1.65] text-[#94A3B8]">
+          Six live systems engineered for messy real-world records, daily operations, and verifiable accuracy—zero slideware.
         </p>
       </motion.div>
 
-      {/* Clean 2-column desktop / 1-column mobile glassmorphic cards */}
+      {/* High-contrast 2-column desktop / 1-column mobile Bento cards */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {SHIPPED_SYSTEMS.map((item, idx) => (
-          <motion.article
-            key={item.index}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: 0.45,
-              delay: Math.min(idx % 2, 1) * 0.08,
-              ease: "easeOut",
-            }}
-            className="glass-card group flex flex-col justify-between rounded-2xl p-6 transition-colors duration-300 sm:p-8"
-          >
-            <div>
-              {/* Top row: JetBrains Mono index + Precision Emerald live signal */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#E87A3E]">
-                    {item.index}
-                  </span>
-                  <span className="h-3 w-px bg-[rgba(255,224,194,0.14)]" aria-hidden="true" />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B89EA5]">
-                    {item.category}
-                  </span>
-                </div>
-
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(45,212,160,0.28)] bg-[rgba(45,212,160,0.10)] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#2DD4A0]">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-[#2DD4A0]"
-                    aria-hidden="true"
-                  />
-                  {item.status}
-                </span>
-              </div>
-
-              {/* System Name */}
-              <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.03em] text-[#F8F1EA]">
-                {item.name}
-              </h3>
-
-              {/* Problem → System → Outcome */}
-              <dl className="mt-5 space-y-4 text-sm leading-[1.65]">
-                <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B89EA5]">
-                    {isTa ? "சிக்கல்" : "Problem"}
-                  </dt>
-                  <dd className="mt-1 text-[#B89EA5]">{item.problem}</dd>
-                </div>
-
-                <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E87A3E]">
-                    {isTa ? "அமைப்பு" : "System"}
-                  </dt>
-                  <dd className="mt-1 text-[#F8F1EA]/92">{item.system}</dd>
-                </div>
-
-                <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#2DD4A0]">
-                    {isTa ? "விளைவு" : "Outcome"}
-                  </dt>
-                  <dd className="mt-1 text-[#F8F1EA]/88">{item.outcome}</dd>
-                </div>
-              </dl>
-            </div>
-
-            {/* Stack tags + Links */}
-            <div className="mt-6 border-t border-[rgba(255,224,194,0.10)] pt-5">
-              <div className="flex flex-wrap gap-1.5">
-                {item.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-[rgba(255,224,194,0.10)] bg-[rgba(18,6,9,0.5)] px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#B89EA5]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                {item.href ? (
-                  item.external ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#E87A3E] transition-colors hover:text-[#F2915B]"
+        {SHIPPED_SYSTEMS.map((item, idx) => {
+          const isMint = item.accent === "mint";
+          return (
+            <motion.article
+              key={item.index}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.45,
+                delay: Math.min(idx % 2, 1) * 0.08,
+                ease: "easeOut",
+              }}
+              className={`glass-card ${isMint ? "glass-card-mint" : ""} group flex flex-col justify-between rounded-2xl p-6 sm:p-8`}
+            >
+              <div className="relative z-10">
+                {/* Top metadata row */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`font-mono text-xs font-semibold uppercase tracking-[0.16em] ${
+                        isMint ? "text-[#00F0A8]" : "text-[#FF5C1A]"
+                      }`}
                     >
-                      <span>{isTa ? "நேரடி தளம்" : "Open live system"}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  ) : (
+                      {item.index}
+                    </span>
+                    <span
+                      className="h-3 w-px bg-[rgba(255,255,255,0.16)]"
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                      {item.category}
+                    </span>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,240,168,0.35)] bg-[rgba(0,240,168,0.10)] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#00F0A8]">
+                    <span
+                      className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00F0A8]"
+                      aria-hidden="true"
+                    />
+                    {item.status}
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h3 className="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-[#F8FAFC] sm:text-[1.75rem]">
+                  {item.name}
+                </h3>
+
+                {/* Problem → System → Outcome */}
+                <dl className="mt-5 space-y-4 text-sm leading-[1.65]">
+                  <div>
+                    <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#94A3B8]">
+                      Problem
+                    </dt>
+                    <dd className="mt-1 text-[#94A3B8]">{item.problem}</dd>
+                  </div>
+
+                  <div>
+                    <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FF5C1A]">
+                      System
+                    </dt>
+                    <dd className="mt-1 text-[#F8FAFC]/95">{item.system}</dd>
+                  </div>
+
+                  <div>
+                    <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00F0A8]">
+                      Outcome
+                    </dt>
+                    <dd className="mt-1 text-[#F8FAFC]/90">{item.outcome}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              {/* Stack tags + Actions */}
+              <div className="relative z-10 mt-6 border-t border-[rgba(255,255,255,0.10)] pt-5">
+                <div className="flex flex-wrap gap-1.5">
+                  {item.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-[rgba(255,255,255,0.12)] bg-[rgba(7,9,14,0.65)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#94A3B8]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  {item.href ? (
+                    item.external ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors ${
+                          isMint
+                            ? "text-[#00F0A8] hover:text-[#66FAD0]"
+                            : "text-[#FF5C1A] hover:text-[#FF8552]"
+                        }`}
+                      >
+                        <span>Open live system</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors ${
+                          isMint
+                            ? "text-[#00F0A8] hover:text-[#66FAD0]"
+                            : "text-[#FF5C1A] hover:text-[#FF8552]"
+                        }`}
+                      >
+                        <span>View details</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    )
+                  ) : null}
+
+                  {item.secondaryHref &&
+                  item.secondaryLabel &&
+                  item.secondaryHref !== item.href ? (
                     <Link
-                      href={item.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#E87A3E] transition-colors hover:text-[#F2915B]"
+                      href={item.secondaryHref}
+                      className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
                     >
-                      <span>{isTa ? "விவரம் பார்க்க" : "View details"}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      {item.secondaryLabel} →
                     </Link>
-                  )
-                ) : null}
-
-                {item.secondaryHref && item.secondaryLabel && item.secondaryHref !== item.href ? (
-                  <Link
-                    href={item.secondaryHref}
-                    className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B89EA5] transition-colors hover:text-[#F8F1EA]"
-                  >
-                    {item.secondaryLabel} →
-                  </Link>
-                ) : null}
+                  ) : null}
+                </div>
               </div>
-            </div>
-          </motion.article>
-        ))}
+            </motion.article>
+          );
+        })}
       </div>
     </section>
   );

@@ -1,13 +1,39 @@
 @import "tailwindcss";
 
 /*
- * BobLabs flagship design system — Deep Burgundy Ink dark-mode studio theme.
- * Palette: #120609 canvas · rgba(38,13,20,0.55) glass · rgba(255,224,194,0.10) hairlines
- * Primary text: #F8F1EA · Secondary: #B89EA5
- * Accents: #E87A3E (Burnished Copper) · #2DD4A0 (Precision Emerald)
+ * BobLabs flagship design system — Midnight Carbon Applied AI Systems Lab.
+ * Ground: #07090E · Surface: rgba(14,19,28,0.72) · Border: rgba(255,255,255,0.12)
+ * Ink: #F8FAFC / #94A3B8 · Accents: #FF5C1A (Signal Orange) · #00F0A8 (Electric Lab Mint)
  */
 
 :root,
+[data-theme="midnight-carbon"] {
+  color-scheme: dark;
+  --background: #07090E;
+  --surface: rgba(14, 19, 28, 0.72);
+  --surface-elevated: rgba(20, 27, 40, 0.86);
+  --foreground: #F8FAFC;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #94A3B8;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --accent: #FF5C1A;
+  --accent-hover: #FF7840;
+  --accent-foreground: #07090E;
+  --accent-subtle: rgba(255, 92, 26, 0.14);
+  --emerald: #00F0A8;
+  --emerald-subtle: rgba(0, 240, 168, 0.12);
+  --ring: #FF5C1A;
+
+  --cta-banner: rgba(14, 19, 28, 0.82);
+  --cta-banner-foreground: #F8FAFC;
+  --cta-banner-muted: #94A3B8;
+
+  --theme-font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
 [data-theme="burgundy-ink"] {
   color-scheme: dark;
   --background: #120609;
@@ -222,16 +248,54 @@
   --radius-xl: var(--radius-xl);
 }
 
-/* Signature glassmorphic card surface */
+/* High-contrast Midnight Carbon glassmorphic card surface */
 .glass-card {
-  background-color: rgba(38, 13, 20, 0.55);
-  border: 1px solid rgba(255, 224, 194, 0.10);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(14, 19, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 92, 26, 0.08) 45%,
+    rgba(0, 240, 168, 0.08) 55%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .glass-card:hover {
-  border-color: rgba(232, 122, 62, 0.42);
+  transform: translateY(-4px);
+  border-color: rgba(255, 92, 26, 0.55);
+  box-shadow:
+    0 20px 44px -20px rgba(0, 0, 0, 0.75),
+    0 0 28px -8px rgba(255, 92, 26, 0.28);
+}
+
+.glass-card-mint:hover {
+  border-color: rgba(0, 240, 168, 0.55);
+  box-shadow:
+    0 20px 44px -20px rgba(0, 0, 0, 0.75),
+    0 0 28px -8px rgba(0, 240, 168, 0.26);
+}
+
+.glass-card:hover::before {
+  transform: translateX(120%);
 }
 
 @layer base {

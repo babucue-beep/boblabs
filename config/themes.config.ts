@@ -4,6 +4,7 @@
  * entire site without editing any UI component.
  */
 export type ThemeId =
+  | "midnight-carbon"
   | "burgundy-ink"
   | "architectural-slate-cobalt"
   | "obsidian-copper"
@@ -79,9 +80,43 @@ export interface ThemeDefinition {
 }
 
 export const themesConfig = {
-  defaultThemeId: "burgundy-ink" as ThemeId,
+  defaultThemeId: "midnight-carbon" as ThemeId,
   storageKey: "boblabs-theme-id",
   themes: {
+    "midnight-carbon": {
+      id: "midnight-carbon",
+      name: "Midnight Carbon Lab",
+      label: "Midnight Carbon Lab",
+      tagline: "High-voltage Midnight Carbon canvas with Signal Orange and Electric Lab Mint.",
+      defaultLogo: "wordmark",
+      fonts: {
+        id: "midnight-carbon",
+        label: "Space Grotesk + Inter + JetBrains Mono",
+        display: "Space Grotesk",
+        body: "Inter",
+        mono: "JetBrains Mono",
+        displayVar: "--font-space-grotesk",
+        bodyVar: "--font-inter",
+        monoVar: "--font-jetbrains-mono",
+        googleFontsUrl:
+          "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+      },
+      tokens: {
+        background: "#07090E",
+        surface: "rgba(14, 19, 28, 0.72)",
+        surfaceElevated: "rgba(20, 27, 40, 0.86)",
+        foreground: "#F8FAFC",
+        muted: "rgba(255, 255, 255, 0.06)",
+        mutedForeground: "#94A3B8",
+        border: "rgba(255, 255, 255, 0.12)",
+        borderStrong: "rgba(255, 255, 255, 0.22)",
+        accent: "#FF5C1A",
+        accentHover: "#FF7840",
+        accentForeground: "#07090E",
+        accentSubtle: "rgba(255, 92, 26, 0.14)",
+        ring: "#FF5C1A",
+      },
+    },
     "burgundy-ink": {
       id: "burgundy-ink",
       name: "Deep Burgundy Ink",

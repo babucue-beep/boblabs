@@ -18,20 +18,20 @@ export function SiteFooter() {
   const sha = process.env.NEXT_PUBLIC_BUILD_SHA || "local";
 
   return (
-    <footer className="border-t border-[rgba(255,224,194,0.10)] bg-[#120609]">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-10 text-center sm:flex-row sm:px-8 sm:text-left">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B89EA5]">
+    <footer className="border-t border-[rgba(255,255,255,0.12)] bg-[#07090E]">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 text-center sm:flex-row md:px-10 sm:text-left">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
           © {year} Bob-Labs · v{version} ({sha})
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#B89EA5]">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#94A3B8]">
           {siteConfig.socials.map((social) => (
             <a
               key={social.key}
               href={social.href}
               target={social.href.startsWith("http") ? "_blank" : undefined}
               rel={social.href.startsWith("http") ? "noreferrer" : undefined}
-              className="transition-colors hover:text-[#F8F1EA]"
+              className="transition-colors hover:text-[#00F0A8]"
             >
               {social.label}
             </a>

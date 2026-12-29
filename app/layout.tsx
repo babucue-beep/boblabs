@@ -6,7 +6,6 @@ import { SiteHeader } from "@/components/brand/SiteHeader";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { BrandProvider } from "@/components/providers/BrandContext";
-import { LocaleProvider } from "@/components/providers/LocaleContext";
 import "./globals.css";
 
 function getMetadataBase(): URL {
@@ -79,18 +78,16 @@ export default function RootLayout({
           <link key={href} rel="stylesheet" href={href} />
         ))}
       </head>
-      <body className="min-h-screen overflow-x-clip bg-[#120609] font-sans text-[#F8F1EA] antialiased">
+      <body className="min-h-screen overflow-x-clip bg-[#07090E] font-sans text-[#F8FAFC] antialiased">
         <MotionProvider>
           <BrandProvider>
-            <LocaleProvider>
-              <div className="flex min-h-screen flex-col">
-                <SiteHeader />
+            <div className="flex min-h-screen flex-col">
+              <SiteHeader />
 
-                <main className="flex-1">{children}</main>
+              <main className="flex-1">{children}</main>
 
-                <SiteFooter />
-              </div>
-            </LocaleProvider>
+              <SiteFooter />
+            </div>
           </BrandProvider>
         </MotionProvider>
       </body>

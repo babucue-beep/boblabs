@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { BookmarkCheck, Loader2 } from "lucide-react";
+import { BookmarkCheck, Loader2, Terminal } from "lucide-react";
 
 interface QuickFixPlan {
   ref_id: string;
@@ -96,41 +96,62 @@ export function ProblemDiagnosticHero() {
   return (
     <section
       id="diagnose"
-      className="mx-auto max-w-4xl px-4 pt-16 pb-16 text-center sm:px-6 sm:pt-24 sm:pb-24"
+      className="mx-auto max-w-4xl scroll-mt-12 px-6 py-20 text-center md:px-10 sm:py-28"
     >
-      <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-        What slows your team down?
-      </h1>
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[rgba(0,240,168,0.28)] bg-[rgba(0,240,168,0.08)] px-3.5 py-1">
+        <span
+          className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00F0A8]"
+          aria-hidden="true"
+        />
+        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#00F0A8]">
+          Live Lab Console · Diagnostic Intake
+        </span>
+      </div>
 
-      <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Describe any messy workflow, paperwork bottleneck, or manual handoff in plain English. We will show you a clear, practical way to fix it.
+      <h2 className="font-display text-3xl font-bold leading-[1.06] tracking-[-0.03em] text-[#F8FAFC] sm:text-5xl">
+        What slows your team down?
+      </h2>
+
+      <p className="mx-auto mt-4 max-w-2xl text-base leading-[1.65] text-[#94A3B8]">
+        Describe any messy workflow, paperwork bottleneck, or manual handoff in plain English. Get an instant 3-step automated system plan.
       </p>
 
+      {/* Live lab console input shell */}
       <form
         onSubmit={handleSubmit}
-        className="mx-auto mt-9 max-w-2xl rounded-2xl border border-border bg-surface p-2.5 shadow-sm transition focus-within:border-accent sm:p-3"
+        className="mx-auto mt-9 max-w-2xl overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.14)] bg-[rgba(14,19,28,0.82)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] backdrop-blur-[14px] transition focus-within:border-[#FF5C1A] focus-within:shadow-[0_0_32px_rgba(255,92,26,0.22)]"
       >
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+        <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] px-4 py-2.5 text-left">
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#94A3B8]">
+            <Terminal className="h-3.5 w-3.5 text-[#00F0A8]" aria-hidden="true" />
+            <span>boblabs://diagnose</span>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#00F0A8]">
+            Ready
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center">
           <input
             type="text"
             value={problem}
             onChange={(event) => setProblem(event.target.value)}
-            placeholder="e.g. Our team spends hours checking supplier invoices against receipts every week..."
+            placeholder="e.g. Our team checks supplier invoices against receipts manually every week..."
             aria-label="Describe what slows your team down"
-            className="w-full flex-1 rounded-xl bg-transparent px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none sm:text-base"
+            className="w-full flex-1 rounded-xl bg-transparent px-3 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/70 focus:outline-none sm:text-base"
           />
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition hover:bg-accent-hover disabled:opacity-60"
+            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5C1A] px-6 py-3 text-sm font-bold text-[#07090E] shadow-[0_0_24px_rgba(255,92,26,0.35)] transition hover:bg-[#FF7840] disabled:opacity-60"
           >
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                Working...
+                Analyzing...
               </>
             ) : (
-              "Show me how we'd fix it →"
+              "Run Diagnostic →"
             )}
           </button>
         </div>
@@ -140,65 +161,65 @@ export function ProblemDiagnosticHero() {
         <div
           role="status"
           aria-live="polite"
-          className="mx-auto mt-6 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-5 py-2.5 text-sm text-muted-foreground shadow-xs"
+          className="mx-auto mt-6 inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,255,255,0.12)] bg-[rgba(14,19,28,0.78)] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#94A3B8] backdrop-blur-[12px]"
         >
-          <Loader2 className="h-4 w-4 animate-spin text-accent" aria-hidden="true" />
-          Looking up practical options...
+          <Loader2 className="h-4 w-4 animate-spin text-[#00F0A8]" aria-hidden="true" />
+          Mapping automated system plan...
         </div>
       ) : null}
 
       {error ? (
         <p
           role="alert"
-          className="mx-auto mt-5 max-w-xl rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="mx-auto mt-5 max-w-xl rounded-xl border border-red-500/35 bg-red-950/50 px-4 py-3 text-sm text-red-200"
         >
           {error}
         </p>
       ) : null}
 
       {plan ? (
-        <article className="mx-auto mt-10 max-w-2xl rounded-2xl border border-border bg-surface p-6 text-left shadow-sm sm:p-8">
+        <article className="mx-auto mt-10 max-w-2xl rounded-2xl border border-[rgba(255,255,255,0.14)] bg-[rgba(14,19,28,0.82)] p-6 text-left shadow-2xl backdrop-blur-[14px] sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
-              Quick Fix Plan
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF5C1A]">
+              System Build Plan
             </p>
-            <span className="rounded-md bg-background px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+            <span className="rounded-md border border-[rgba(0,240,168,0.28)] bg-[rgba(0,240,168,0.08)] px-2.5 py-1 font-mono text-[11px] text-[#00F0A8]">
               Ref #{plan.ref_id}
             </span>
           </div>
 
-          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground">
+          <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] text-[#F8FAFC]">
             {plan.headline}
-          </h2>
+          </h3>
 
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-3 text-sm leading-[1.65] text-[#94A3B8] sm:text-base">
             {plan.quick_fix_summary}
           </p>
 
-          <ol className="mt-6 space-y-3 border-t border-border pt-6">
+          <ol className="mt-6 space-y-3 border-t border-[rgba(255,255,255,0.10)] pt-6">
             {plan.steps.map((step, index) => (
               <li key={index} className="flex items-start gap-3.5">
-                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-subtle font-mono text-xs font-semibold text-accent">
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(0,240,168,0.35)] bg-[rgba(0,240,168,0.12)] font-mono text-xs font-semibold text-[#00F0A8]">
                   {index + 1}
                 </span>
-                <span className="text-sm leading-relaxed text-foreground sm:text-[15px]">
+                <span className="text-sm leading-relaxed text-[#F8FAFC]/95 sm:text-[15px]">
                   {step}
                 </span>
               </li>
             ))}
           </ol>
 
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(255,255,255,0.10)] pt-5">
             <button
               type="button"
               onClick={handleSaveBrief}
               disabled={saving || saved}
-              className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition hover:bg-accent-hover disabled:opacity-75"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#00F0A8] px-5 py-2.5 text-sm font-bold text-[#07090E] transition hover:bg-[#52F7C5] disabled:opacity-75"
             >
               {saved ? (
                 <>
                   <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
-                  Saved to your brief
+                  Saved to client_briefs
                 </>
               ) : saving ? (
                 <>
@@ -211,14 +232,14 @@ export function ProblemDiagnosticHero() {
             </button>
 
             {saved ? (
-              <span className="text-xs text-muted-foreground">
-                Keep <span className="font-mono text-foreground">{plan.ref_id}</span> handy when you reach out.
+              <span className="text-xs text-[#94A3B8]">
+                Keep <span className="font-mono text-[#00F0A8]">{plan.ref_id}</span> handy when you reach out.
               </span>
             ) : null}
           </div>
 
           {saveError ? (
-            <p role="alert" className="mt-3 text-sm text-red-600">
+            <p role="alert" className="mt-3 text-sm text-red-300">
               {saveError}
             </p>
           ) : null}
