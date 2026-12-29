@@ -95,23 +95,6 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
   },
   {
     index: "05",
-    name: "Commute+",
-    status: "Live",
-    category: "Mobile App · Geospatial",
-    accent: "orange",
-    problem:
-      "Commuters in Chennai jump across Uber, Ola, Rapido, and Namma Yatri manually to compare surge pricing, rain exposure, and the official TN auto meter.",
-    system:
-      "Standalone 15 MB Android app with GPS pinning, OSRM routing, Open-Meteo weather tips, 60-min surge sparkline, Bayesian Spotter Loop calibration, and one-tap deep links.",
-    stack: ["Vite", "React", "Leaflet", "OSRM", "Capacitor"],
-    outcome:
-      "Tested live on Xiaomi HyperOS with zero API-key overhead, Group Split Mode (1–6), and WhatsApp fare sharing.",
-    href: "/projects/commute-plus",
-    secondaryHref: "/projects/commute-plus",
-    secondaryLabel: "Case study",
-  },
-  {
-    index: "06",
     name: "MRRSP Culinary Works",
     status: "Live",
     category: "Operations · F&B Consultancy",
@@ -143,13 +126,13 @@ export function ShippedSystemsSection() {
         className="mb-12 max-w-2xl sm:mb-14"
       >
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#00F0A8]">
-          Shipped Systems · 01–06
+          Shipped Systems · 01–05
         </p>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[#F8FAFC] sm:text-5xl">
           Built to run in production.
         </h2>
         <p className="mt-3 text-base leading-[1.65] text-[#94A3B8]">
-          Six live systems engineered for messy real-world records, daily operations, and verifiable accuracy—zero slideware.
+          Five live systems engineered for messy real-world records, daily operations, and verifiable accuracy—zero slideware.
         </p>
       </motion.div>
 

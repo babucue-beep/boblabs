@@ -178,69 +178,6 @@ const SELECTED_PROJECTS: ProjectShowcaseItem[] = [
       "Automated 5-tab Excel workbook generation for consultancy handoffs.",
     ],
   },
-  {
-    id: "commute-plus",
-    slug: "commute-plus",
-    title: "Commute+",
-    status: "Live APK • Chennai",
-    category: "Mobile App • Geospatial • Android APK",
-    oneLineSummary:
-      "Multi-App Ride Comparison & Transit Intelligence — compare Uber, Ola, Rapido, Namma Yatri & TN Auto Meter in one dark-mode Android app.",
-    tags: ["Android APK", "Leaflet + OSRM", "Open-Meteo", "Zero API Keys"],
-    icon: "/images/commute-plus-icon.png",
-    darkCard: true,
-    before:
-      "Commuters in Chennai juggle Uber, Ola, Rapido, and Namma Yatri manually to compare fares, rain exposure, and inflated surge pricing above the legal TN auto meter.",
-    after:
-      "One standalone 15 MB dark-mode Android APK compares every ride side by side with exact GPS pinning, live weather tips, a 60-min surge sparkline, and one-tap deep links.",
-    overview:
-      "A standalone, offline-capable dark-mode Android app built with Vite, React, Tailwind CSS, Leaflet maps, OSRM routing, Open-Meteo live weather, and Capacitor Geolocation — tested live on Xiaomi HyperOS with zero API key overhead.",
-    outcomes: [
-      "Shipped a standalone 15 MB Android APK (com.boblabs.commuteplus) tested live on Xiaomi HyperOS.",
-      "Benchmarks Uber, Ola, Rapido, and Namma Yatri directly against the TN Official Auto Meter (₹50 / 1.8 km + ₹25/km; 1.5x night).",
-      "Delivers one-tap deep links, Group Split Mode (1–6 riders), and WhatsApp fare-split sharing.",
-    ],
-    featureHighlights: [
-      {
-        title: "Multi-App & TN Meter Baseline",
-        description:
-          "Uber, Ola, Rapido, and Namma Yatri side by side vs. the TN Official Auto Meter.",
-      },
-      {
-        title: "Weather & 60-Min Surge Insights",
-        description:
-          "Open-Meteo exposure alerts paired with a leave-now vs. wait sparkline.",
-      },
-      {
-        title: "Spotter Loop Calibration",
-        description:
-          "Crowdsourced actual fare logging in-app to gently tune future estimates.",
-      },
-      {
-        title: "Group Split Mode (1–6)",
-        description:
-          "Auto-filters under-capacity vehicles, shows ₹ / person, and shares via WhatsApp.",
-      },
-    ],
-    stack: [
-      "Vite",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Leaflet",
-      "OSRM",
-      "Open-Meteo",
-      "Capacitor (Android APK)",
-      "Node.js",
-    ],
-    blueprint: [
-      "4-tab menu-driven dark UI (Ride, Compare, Insights, Menu) with a 3-slide first-install walkthrough stored in localStorage.",
-      "High-accuracy Capacitor Geolocation (enableHighAccuracy, watchPosition, accuracy ring) plus draggable pickup pin and Nominatim reverse geocoding.",
-      "Client-side pricing & Bayesian-damped Spotter Loop calibration with OSRM driving polylines and Open-Meteo live hourly weather.",
-      "One-tap deep links for Uber, Ola, Rapido, and Namma Yatri plus WhatsApp fare-split sharing with TN Meter baseline.",
-    ],
-    apkUrl: "https://github.com/babucue-beep/boblabs/releases",
-  },
 ];
 
 export function SelectedWorkSection() {
@@ -404,9 +341,7 @@ export function SelectedWorkSection() {
                 onClick={() => openProject(project)}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition hover:text-accent-hover"
               >
-                {project.slug === "commute-plus"
-                  ? "View Case Study"
-                  : "View details & blueprint"}
+                View details &amp; blueprint
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
               </button>
 
@@ -630,16 +565,6 @@ export function SelectedWorkSection() {
                     Full project summary shown above.
                   </span>
                 )}
-                {selected.slug === "commute-plus" ? (
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("blueprint")}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
-                  >
-                    <Map className="h-3.5 w-3.5" aria-hidden="true" />
-                    Live Map &amp; Tech Specs
-                  </button>
-                ) : null}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
