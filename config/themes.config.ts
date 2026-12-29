@@ -4,6 +4,7 @@
  * entire site without editing any UI component.
  */
 export type ThemeId =
+  | "burgundy-ink"
   | "architectural-slate-cobalt"
   | "obsidian-copper"
   | "midnight-violet"
@@ -78,9 +79,43 @@ export interface ThemeDefinition {
 }
 
 export const themesConfig = {
-  defaultThemeId: "architectural-slate-cobalt" as ThemeId,
+  defaultThemeId: "burgundy-ink" as ThemeId,
   storageKey: "boblabs-theme-id",
   themes: {
+    "burgundy-ink": {
+      id: "burgundy-ink",
+      name: "Deep Burgundy Ink",
+      label: "Deep Burgundy Ink",
+      tagline: "Deep burgundy darkroom canvas, burnished copper accent, and precision emerald live signals.",
+      defaultLogo: "monogram",
+      fonts: {
+        id: "burgundy-ink",
+        label: "Space Grotesk + Inter + JetBrains Mono",
+        display: "Space Grotesk",
+        body: "Inter",
+        mono: "JetBrains Mono",
+        displayVar: "--font-space-grotesk",
+        bodyVar: "--font-inter",
+        monoVar: "--font-jetbrains-mono",
+        googleFontsUrl:
+          "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
+      tokens: {
+        background: "#120609",
+        surface: "rgba(38, 13, 20, 0.55)",
+        surfaceElevated: "rgba(48, 16, 25, 0.72)",
+        foreground: "#F8F1EA",
+        muted: "rgba(255, 224, 194, 0.08)",
+        mutedForeground: "#B89EA5",
+        border: "rgba(255, 224, 194, 0.10)",
+        borderStrong: "rgba(255, 224, 194, 0.18)",
+        accent: "#E87A3E",
+        accentHover: "#F2915B",
+        accentForeground: "#120609",
+        accentSubtle: "rgba(232, 122, 62, 0.14)",
+        ring: "#E87A3E",
+      },
+    },
     "architectural-slate-cobalt": {
       id: "architectural-slate-cobalt",
       name: "Architectural Slate & Cobalt",

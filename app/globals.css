@@ -1,15 +1,42 @@
 @import "tailwindcss";
 
 /*
- * BobLabs design system — Tailwind CSS v4 CSS-first theme configuration.
- * Default theme: Architectural Slate & Cobalt (light canvas, crisp navy slate
- * headings, cobalt blue primary accent).
- * Additional swappable themes are mirrored from config/themes.config.ts and
- * activated via [data-theme="..."] on <html>.
+ * BobLabs flagship design system — Deep Burgundy Ink dark-mode studio theme.
+ * Palette: #120609 canvas · rgba(38,13,20,0.55) glass · rgba(255,224,194,0.10) hairlines
+ * Primary text: #F8F1EA · Secondary: #B89EA5
+ * Accents: #E87A3E (Burnished Copper) · #2DD4A0 (Precision Emerald)
  */
 
 :root,
+[data-theme="burgundy-ink"] {
+  color-scheme: dark;
+  --background: #120609;
+  --surface: rgba(38, 13, 20, 0.55);
+  --surface-elevated: rgba(48, 16, 25, 0.72);
+  --foreground: #F8F1EA;
+  --muted: rgba(255, 224, 194, 0.08);
+  --muted-foreground: #B89EA5;
+  --border: rgba(255, 224, 194, 0.10);
+  --border-strong: rgba(255, 224, 194, 0.20);
+  --accent: #E87A3E;
+  --accent-hover: #F2915B;
+  --accent-foreground: #120609;
+  --accent-subtle: rgba(232, 122, 62, 0.14);
+  --emerald: #2DD4A0;
+  --emerald-subtle: rgba(45, 212, 160, 0.12);
+  --ring: #E87A3E;
+
+  --cta-banner: rgba(38, 13, 20, 0.65);
+  --cta-banner-foreground: #F8F1EA;
+  --cta-banner-muted: #B89EA5;
+
+  --theme-font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
 [data-theme="architectural-slate-cobalt"] {
+  color-scheme: light;
   --background: #F1F5F9;
   --surface: #FFFFFF;
   --surface-elevated: #FFFFFF;
@@ -22,6 +49,8 @@
   --accent-hover: #1D4ED8;
   --accent-foreground: #FFFFFF;
   --accent-subtle: #EFF6FF;
+  --emerald: #059669;
+  --emerald-subtle: rgba(5, 150, 105, 0.12);
   --ring: #2563EB;
 
   --cta-banner: #0F172A;
@@ -35,23 +64,25 @@
 
 [data-theme="obsidian-copper"] {
   color-scheme: dark;
-  --background: #09090B;
-  --surface: #121216;
-  --surface-elevated: #18181D;
-  --foreground: #F4F4F5;
-  --muted: #1E1E24;
-  --muted-foreground: #A1A1AA;
-  --border: #27272A;
-  --border-strong: #3F3F46;
-  --accent: #D97706;
-  --accent-hover: #F59E0B;
-  --accent-foreground: #09090B;
-  --accent-subtle: #2A1B08;
-  --ring: #D97706;
+  --background: #120609;
+  --surface: rgba(38, 13, 20, 0.55);
+  --surface-elevated: rgba(48, 16, 25, 0.72);
+  --foreground: #F8F1EA;
+  --muted: rgba(255, 224, 194, 0.08);
+  --muted-foreground: #B89EA5;
+  --border: rgba(255, 224, 194, 0.10);
+  --border-strong: rgba(255, 224, 194, 0.20);
+  --accent: #E87A3E;
+  --accent-hover: #F2915B;
+  --accent-foreground: #120609;
+  --accent-subtle: rgba(232, 122, 62, 0.14);
+  --emerald: #2DD4A0;
+  --emerald-subtle: rgba(45, 212, 160, 0.12);
+  --ring: #E87A3E;
 
-  --cta-banner: #18181D;
-  --cta-banner-foreground: #F4F4F5;
-  --cta-banner-muted: #A1A1AA;
+  --cta-banner: rgba(38, 13, 20, 0.65);
+  --cta-banner-foreground: #F8F1EA;
+  --cta-banner-muted: #B89EA5;
 
   --theme-font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --theme-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -72,6 +103,8 @@
   --accent-hover: #A78BFA;
   --accent-foreground: #08080F;
   --accent-subtle: #1F1538;
+  --emerald: #2DD4A0;
+  --emerald-subtle: rgba(45, 212, 160, 0.12);
   --ring: #8B5CF6;
 
   --cta-banner: #171728;
@@ -85,23 +118,25 @@
 
 [data-theme="carbon-volt"] {
   color-scheme: dark;
-  --background: #0A0A0A;
-  --surface: #141414;
-  --surface-elevated: #1C1C1C;
-  --foreground: #FAFAFA;
-  --muted: #222222;
-  --muted-foreground: #A3A3A3;
-  --border: #2B2B2B;
-  --border-strong: #404040;
+  --background: #14080C;
+  --surface: rgba(38, 13, 20, 0.55);
+  --surface-elevated: rgba(48, 16, 25, 0.72);
+  --foreground: #F8F1EA;
+  --muted: rgba(255, 224, 194, 0.08);
+  --muted-foreground: #B89EA5;
+  --border: rgba(255, 224, 194, 0.10);
+  --border-strong: rgba(255, 224, 194, 0.20);
   --accent: #EAB308;
   --accent-hover: #FACC15;
-  --accent-foreground: #0A0A0A;
-  --accent-subtle: #2B2205;
+  --accent-foreground: #120609;
+  --accent-subtle: rgba(234, 179, 8, 0.14);
+  --emerald: #2DD4A0;
+  --emerald-subtle: rgba(45, 212, 160, 0.12);
   --ring: #EAB308;
 
-  --cta-banner: #1C1C1C;
-  --cta-banner-foreground: #FAFAFA;
-  --cta-banner-muted: #A3A3A3;
+  --cta-banner: rgba(38, 13, 20, 0.65);
+  --cta-banner-foreground: #F8F1EA;
+  --cta-banner-muted: #B89EA5;
 
   --theme-font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
   --theme-font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -122,6 +157,8 @@
   --accent-hover: #EB947C;
   --accent-foreground: #11100E;
   --accent-subtle: #2E1A15;
+  --emerald: #2DD4A0;
+  --emerald-subtle: rgba(45, 212, 160, 0.12);
   --ring: #E07A5F;
 
   --cta-banner: #23201C;
@@ -168,6 +205,8 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-subtle: var(--accent-subtle);
+  --color-emerald: var(--emerald);
+  --color-emerald-subtle: var(--emerald-subtle);
   --color-ring: var(--ring);
   --color-cta-banner: var(--cta-banner);
   --color-cta-banner-foreground: var(--cta-banner-foreground);
@@ -183,6 +222,18 @@
   --radius-xl: var(--radius-xl);
 }
 
+/* Signature glassmorphic card surface */
+.glass-card {
+  background-color: rgba(38, 13, 20, 0.55);
+  border: 1px solid rgba(255, 224, 194, 0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card:hover {
+  border-color: rgba(232, 122, 62, 0.42);
+}
+
 @layer base {
   * {
     border-color: var(--border);
@@ -190,13 +241,18 @@
 
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
+    color-scheme: dark;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 100%;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     transition: background-color 0.25s ease, color 0.25s ease;
@@ -207,6 +263,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
     color: var(--foreground);
   }
 

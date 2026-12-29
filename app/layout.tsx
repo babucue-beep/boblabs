@@ -6,13 +6,14 @@ import { SiteHeader } from "@/components/brand/SiteHeader";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { BrandProvider } from "@/components/providers/BrandContext";
+import { LocaleProvider } from "@/components/providers/LocaleContext";
 import "./globals.css";
 
 function getMetadataBase(): URL {
   try {
     return new URL(siteConfig.url);
   } catch {
-    return new URL("https://boblabs.vercel.app");
+    return new URL("https://boblabs-flame.vercel.app");
   }
 }
 
@@ -78,16 +79,18 @@ export default function RootLayout({
           <link key={href} rel="stylesheet" href={href} />
         ))}
       </head>
-      <body className="min-h-screen overflow-x-hidden bg-background text-foreground antialiased">
+      <body className="min-h-screen overflow-x-clip bg-[#120609] font-sans text-[#F8F1EA] antialiased">
         <MotionProvider>
           <BrandProvider>
-            <div className="flex min-h-screen flex-col">
-              <SiteHeader />
+            <LocaleProvider>
+              <div className="flex min-h-screen flex-col">
+                <SiteHeader />
 
-              <main className="flex-1">{children}</main>
+                <main className="flex-1">{children}</main>
 
-              <SiteFooter />
-            </div>
+                <SiteFooter />
+              </div>
+            </LocaleProvider>
           </BrandProvider>
         </MotionProvider>
       </body>
