@@ -9,13 +9,10 @@ import { siteConfig } from "@/config/site.config";
 import { WorkspaceDrawer } from "@/components/workspace/WorkspaceDrawer";
 
 const DRAWER_LINKS = [
-  { label: "Explore Systems", href: "/#systems" },
-  { label: "Bring a Problem", href: "/#diagnose" },
-  { label: "Why Bob", href: "/why-bob" },
-  { label: "ClearChamber", href: "/clearchamber" },
-  { label: "The Attic", href: "/attic" },
-  { label: "Updates", href: "/updates" },
-  { label: "Pitch", href: "/pitch" },
+  { label: "Systems", index: "01", href: "/#systems" },
+  { label: "Why Bob", index: "02", href: "/why-bob" },
+  { label: "Live Console", index: "03", href: "/#diagnose" },
+  { label: "Control", index: "04", href: "/control" },
 ] as const;
 
 export function SiteHeader() {
@@ -42,8 +39,8 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Non-fixed floating top bar — generous breathing room, zero persistent chrome */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-start justify-between px-6 pt-6 md:px-10">
+      {/* Non-fixed floating top bar — zero bloat, zero persistent chrome */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-start justify-between px-6 pt-6 md:px-14">
         {/* Bold flagship wordmark */}
         <Link
           href="/"
@@ -73,14 +70,14 @@ export function SiteHeader() {
           aria-expanded={menuOpen}
           aria-controls="boblabs-nav-drawer"
           aria-label="Open navigation menu"
-          className="pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[rgba(255,255,255,0.14)] bg-[rgba(14,19,28,0.72)] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F8FAFC] backdrop-blur-[14px] transition duration-200 hover:border-[#FF5C1A]/75 hover:text-[#FF5C1A] hover:shadow-[0_0_20px_rgba(255,92,26,0.28)]"
+          className="pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[rgba(255,255,255,0.14)] bg-[rgba(14,19,28,0.72)] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F8FAFC] backdrop-blur-[16px] transition duration-200 hover:border-[#FF5C1A]/75 hover:text-[#FF5C1A] hover:shadow-[0_0_20px_rgba(255,92,26,0.28)]"
         >
           <Menu className="h-3.5 w-3.5 text-[#FF5C1A]" aria-hidden="true" />
           <span>MENU</span>
         </button>
       </div>
 
-      {/* Animated glassmorphic right-side navigation drawer */}
+      {/* Slide-over glassmorphic navigation drawer */}
       <AnimatePresence>
         {menuOpen ? (
           <div className="fixed inset-0 z-50">
@@ -110,7 +107,7 @@ export function SiteHeader() {
                 <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.12)] pb-5">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF5C1A]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#00F0A8]" aria-hidden="true" />
-                    BobLabs · Lab Index
+                    BobLabs · Index
                   </span>
                   <button
                     type="button"
@@ -123,7 +120,7 @@ export function SiteHeader() {
                 </div>
 
                 <nav className="mt-6 flex flex-col" aria-label="Primary">
-                  {DRAWER_LINKS.map((item, idx) => {
+                  {DRAWER_LINKS.map((item) => {
                     const isActive =
                       !item.href.startsWith("/#") && pathname?.startsWith(item.href);
                     return (
@@ -131,18 +128,18 @@ export function SiteHeader() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setMenuOpen(false)}
-                        className={`group flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] py-4 transition-colors ${
+                        className={`group flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] py-5 transition-colors ${
                           isActive
                             ? "text-[#FF5C1A]"
                             : "text-[#F8FAFC] hover:text-[#FF5C1A]"
                         }`}
                       >
                         <span className="flex items-baseline gap-3">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#00F0A8]">
-                            0{idx + 1}
-                          </span>
-                          <span className="font-display text-xl font-semibold tracking-[-0.02em]">
+                          <span className="font-display text-2xl font-bold tracking-[-0.03em]">
                             {item.label}
+                          </span>
+                          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#00F0A8]">
+                            {item.index}
                           </span>
                         </span>
                         <ArrowUpRight
@@ -162,7 +159,7 @@ export function SiteHeader() {
                     setMenuOpen(false);
                     setWorkspaceOpen(true);
                   }}
-                  className="w-full rounded-full border border-[rgba(255,255,255,0.14)] bg-[rgba(14,19,28,0.8)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F8FAFC] transition-colors hover:border-[#00F0A8]/65 hover:text-[#00F0A8]"
+                  className="w-full cursor-pointer rounded-full border border-[rgba(255,255,255,0.14)] bg-[rgba(14,19,28,0.8)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F8FAFC] transition-colors hover:border-[#00F0A8]/65 hover:text-[#00F0A8]"
                 >
                   Open Quick Workspace
                 </button>
