@@ -91,15 +91,15 @@ export const themesConfig = {
       defaultLogo: "wordmark",
       fonts: {
         id: "midnight-carbon",
-        label: "Space Grotesk + Inter + JetBrains Mono",
-        display: "Space Grotesk",
+        label: "Syne + Inter + JetBrains Mono",
+        display: "Syne",
         body: "Inter",
         mono: "JetBrains Mono",
-        displayVar: "--font-space-grotesk",
+        displayVar: "--font-syne",
         bodyVar: "--font-inter",
         monoVar: "--font-jetbrains-mono",
         googleFontsUrl:
-          "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+          "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap",
       },
       tokens: {
         background: "#07090E",

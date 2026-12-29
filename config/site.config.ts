@@ -23,7 +23,7 @@ export const siteConfig = {
     description:
       "Flagship personal brand, applied AI lab, and interactive pitch site for Ram Bob (Ramesh Babu R). Turning operational bottlenecks into shipped systems.",
     activeTheme: "midnight-carbon" as ThemeId,
-    activeFontPairing: "burgundy-ink" as ThemeId,
+    activeFontPairing: "midnight-carbon" as ThemeId,
     activeLogo: "monogram" as "wordmark" | "monogram" | "lens" | "stamp",
     activeTone: "everyday" as ToneId,
   },

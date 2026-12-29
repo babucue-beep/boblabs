@@ -52,7 +52,7 @@ export function SiteHeader() {
           className="pointer-events-auto group inline-flex flex-col items-start focus:outline-none"
         >
           <span className="inline-flex items-center gap-2.5 leading-none">
-            <span className="font-display text-3xl font-bold tracking-[-0.04em] md:text-4xl">
+            <span className="font-display text-3xl font-extrabold tracking-[-0.04em] md:text-4xl">
               <span className="text-[#F8FAFC]">BOB</span>
               <span className="text-[#FF5C1A]">LABS</span>
             </span>
@@ -61,7 +61,7 @@ export function SiteHeader() {
               aria-hidden="true"
             />
           </span>
-          <span className="mt-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#94A3B8]">
+          <span className="mt-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#94A3B8]">
             APPLIED AI LAB
           </span>
         </Link>
