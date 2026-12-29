@@ -1,0 +1,51 @@
+---
+slug: "cgkg-ayapakkam"
+title: "CGKG Ayapakkam"
+tagline: "Kindergarten operations, attendance, CBSE syllabus & Co-ordinator audit PWA"
+status: "In Development · Ayapakkam"
+category: "EdTech & School Operations"
+featured: false
+order: 6
+stack:
+  - "Next.js"
+  - "React"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "Supabase"
+  - "PostgreSQL RLS"
+  - "PWA"
+keywords:
+  - "cgkg"
+  - "ayapakkam"
+  - "coast guard"
+  - "kindergarten"
+  - "attendance"
+  - "cbse"
+  - "syllabus"
+  - "audit"
+  - "early pickup"
+  - "inventory"
+  - "school"
+  - "supabase"
+  - "pwa"
+summary: "Mobile-first Next.js & Supabase PWA for Coast Guard Kindergarten, Ayapakkam — managing 80 pupils across 5 grade classrooms, unified attendance, next-year planning, CBSE syllabus imports, inventory, immutable Co-ordinator audits, and PIN-gated parent early pickups."
+---
+
+## The Problem
+
+Kindergarten operations often rely on scattered paper registers for daily attendance, manual stock books for classroom consumables, and informal phone calls for early pickups—leaving limited oversight for school leadership and the Coast Guard Co-ordinator.
+
+## What I Built
+
+**CGKG Ayapakkam** is a standalone, installable Progressive Web App (PWA) built with Next.js (App Router), React, TypeScript, Tailwind CSS, and Supabase (PostgreSQL + Auth + Row-Level Security).
+
+* **80-Pupil / 5-Grade Capacity Enforcement:** Strictly limited to 5 grade classrooms (`Playgroup`, `Nursery`, `LKG`, `UKG-A`, `UKG-B`) with configurable per-grade seat caps defaulting to 16 each and database-enforced `<= 80` capacity triggers.
+* **Unified Daily Attendance:** One-tap mobile status toggles (`Present`, `Absent`, `Late`, `On Leave`) for Pupils, Teachers, and Support/Admin Staff with timestamps, lock-after-submit, Principal override logging, and daily/monthly CSV export.
+* **Next-Academic-Year Planning & CBSE Syllabus Importer:** Teacher/support classroom assignments with live ratio monitoring, term-wise schedules, and structured CSV/JSON syllabus importing mapped directly to each grade.
+* **Inventory & Issue/Restock Ledger:** Tracks classroom supplies, equipment, and consumables with reorder thresholds and full adjustment history.
+* **Coast Guard Co-ordinator Audit Page:** Strictly read-only, immutable oversight ledger for attendance overrides, early pickups, inventory adjustments, staff assignments, and capacity compliance.
+* **Foolproof Parent Pre-Excuse & Early-Pickup Gate:** Mandatory authorized ID check, **explicit pupil wellness consent**, parent declaration, Teacher/Principal approval gate, and one-time 4-digit PIN verification prior to gate release.
+
+## Security & Architecture
+
+Backed by `supabase/schema.sql` with foreign keys, capacity check triggers, append-only audit logs, and Row-Level Security (RLS) policies scoped to `Principal`, `Coast Guard Co-ordinator` (read-only audit), `Teacher` (assigned grade), `Support/Admin Staff`, and `Parent`.
