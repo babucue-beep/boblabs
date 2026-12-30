@@ -1,0 +1,53 @@
+---
+slug: "cleartrade"
+title: "ClearTrade"
+tagline: "Forex & bullion trading terminal, CRM, risk desk & double-entry settlement ledger"
+status: "Live Demo · Global"
+category: "FinTech & Trading Infrastructure"
+featured: false
+order: 7
+liveUrl: "https://cleartrade-chi.vercel.app"
+stack:
+  - "HTML5"
+  - "CSS3"
+  - "Vanilla JavaScript"
+  - "Canvas 2D"
+  - "localStorage"
+  - "Double-Entry GL"
+  - "Vercel"
+keywords:
+  - "cleartrade"
+  - "forex"
+  - "bullion"
+  - "xauusd"
+  - "trading"
+  - "terminal"
+  - "crm"
+  - "risk desk"
+  - "a-book"
+  - "b-book"
+  - "kyc"
+  - "psp"
+  - "ledger"
+  - "double-entry"
+  - "settlement"
+  - "fintech"
+summary: "Standalone Forex & Bullion trading terminal, Trader's Room (KYC & PSP simulator), CRM & Risk Desk (A-Book / B-Book routing, margin-call alerts), and double-entry GL settlement ledger with CSV export and localStorage persistence. Built with zero upfront infrastructure cost (no Supabase)."
+---
+
+## The Problem
+
+Launching or pitching a multi-asset brokerage workflow usually requires expensive backend stacks, third-party liquidity sandboxes, and heavy admin tooling before a single stakeholder can even see an order settle through a ledger.
+
+## What I Built
+
+**ClearTrade** is a zero-install, standalone static web application ([live demo](https://cleartrade-chi.vercel.app) · [source repository](https://github.com/babucue-beep/cleartrade)) that unifies front-office execution, client onboarding, risk management, and back-office accounting in one self-contained browser experience—with **zero upfront infrastructure cost** (no Supabase required).
+
+* **Live Trading Terminal:** Real-time simulated ticks across 8 instruments (`EUR/USD`, `GBP/USD`, `USD/JPY`, `XAU/USD`, `WTI/USD`, `US30`, `SPX500`, `BTC/USD`) with bid/ask spreads, interactive Canvas 2D **Candles / Area** charting, crosshair OHLC readout, entry-price overlays, and Market / Limit / Stop orders with optional SL/TP auto-execution.
+* **Trader's Room (KYC & PSP Simulator):** Multi-client account switcher with live balance, equity, free margin, and margin-level KPIs, plus a Deposit / Withdrawal request workflow across simulated payment rails (Wire, SEPA, USDC, Card) and full account statement history.
+* **CRM & Risk Desk:** One-click KYC approval/rejection, per-client **A-Book / B-Book** routing toggles, deposit/withdrawal approval queue, live net USD exposure breakdown per instrument, and automatic margin-call warning alerts (<120%).
+* **Double-Entry GL Settlement Ledger:** Balanced general journal (`Total Debits === Total Credits` live verification) across GL accounts (`1010` Bank Cash Custody, `2010` Client Deposit Liability, `4010` Commission Revenue, `4020` Realized P&L Settlement) with automatic posting on trade fees, trade closes, and approved funding, search/filtering, and **CSV export**.
+
+## Architecture & Persistence
+
+Engineered as a single dependency-free HTML/CSS/JS bundle deployed statically on Vercel for instant pitch loading, with **`localStorage` persistence** (plus a one-click Reset button) so positions, KYC approvals, funding decisions, and ledger entries survive page refreshes. Ready to graduate to Next.js + Neon/Turso API routes when moving from live demo to multi-user production.
