@@ -55,6 +55,7 @@ export const siteConfig = {
   urls: {
     cleardeed: "https://cleardeed-chennai.vercel.app",
     scholaraX: "https://scholara-x-g61v.vercel.app",
+    cleartrade: "https://cleartrade-chi.vercel.app",
   },
   contact: {
     email: "babucue@gmail.com",

@@ -110,6 +110,24 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     secondaryHref: "/#diagnose",
     secondaryLabel: "Request similar",
   },
+  {
+    index: "06",
+    name: "ClearTrade",
+    status: "Live Demo",
+    category: "FinTech · Trading Infrastructure",
+    accent: "orange",
+    problem:
+      "Pitching a multi-asset brokerage workflow normally requires costly backend stacks, liquidity sandboxes, and heavy admin tools before a single trade settles through a ledger.",
+    system:
+      "Zero-install browser suite unifying a live Canvas 2D trading terminal (8 instruments, Candles/Area, Market/Limit/Stop), Trader's Room (KYC & PSP simulator), CRM & Risk Desk (A-Book/B-Book routing, margin alerts), and a balanced double-entry GL ledger with CSV export.",
+    stack: ["HTML5", "Vanilla JS", "Canvas 2D", "Double-Entry GL", "localStorage", "Vercel"],
+    outcome:
+      "Deployed live at cleartrade-chi.vercel.app with zero upfront infrastructure cost and persistent browser state ready for instant stakeholder demos.",
+    href: "https://cleartrade-chi.vercel.app",
+    external: true,
+    secondaryHref: "/projects/cleartrade",
+    secondaryLabel: "Case study",
+  },
 ];
 
 export function ShippedSystemsSection() {
@@ -126,13 +144,13 @@ export function ShippedSystemsSection() {
         className="mb-12 max-w-2xl sm:mb-14"
       >
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#00F0A8]">
-          Shipped Systems · 01–05
+          Shipped Systems · 01–06
         </p>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[#F8FAFC] sm:text-5xl">
           Built to run in production.
         </h2>
         <p className="mt-3 text-base leading-[1.65] text-[#94A3B8]">
-          Five live systems engineered for messy real-world records, daily operations, and verifiable accuracy—zero slideware.
+          Six live systems engineered for messy real-world records, daily operations, and verifiable accuracy—zero slideware.
         </p>
       </motion.div>
 

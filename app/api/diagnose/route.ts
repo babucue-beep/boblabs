@@ -206,6 +206,7 @@ export async function POST(request: Request) {
     "  * Scholara X & Co-Lab (exam/study portals & interactive drills)",
     "  * Chennai Cadastral Survey Pipeline (geospatial land record mapping with PostGIS & Neo4j)",
     "  * MRRSP Culinary Works (full-stack operations & reporting app)",
+    "  * ClearTrade (Forex & bullion trading terminal, KYC/PSP Trader's Room, A-Book/B-Book risk desk & double-entry GL settlement ledger)",
     "- NEVER mention pricing, rates, budgets, fees, or INR/USD figures.",
     "- Keep it crisp, specific, and plain-English for a founder or operator.",
     "- Reply with ONLY a valid JSON object using these exact keys and no extra text or markdown:",

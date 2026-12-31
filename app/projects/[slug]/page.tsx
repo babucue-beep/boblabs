@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { MdxContent } from "@/components/mdx/MdxContent";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -76,6 +76,17 @@ export default async function ProjectDetailPage({
             </p>
           </div>
         </div>
+
+        {project.liveUrl ? (
+          <div className="pt-2">
+            <Button asChild>
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                Open Live Demo
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
+        ) : null}
 
         {project.metrics.length > 0 ? (
           <div className="grid gap-3 pt-4 sm:grid-cols-2">

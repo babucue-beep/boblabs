@@ -94,7 +94,7 @@ export const whyBobConfig = {
   ] satisfies DeliverableRow[],
   proofTitle: "Proof of Work",
   proofSubtitle:
-    "ClearChamber + ClearDeed (Legal & Property Intelligence), Haulix (fleet expense & mileage leakage control), Scholara X & Co-Lab (57-chapter CBSE Class 10 platform), Chennai Cadastral Survey Pipeline (Kilpauk–Purasaiwalkam PostGIS + Neo4j land mapping), and MRRSP Culinary Works.",
+    "ClearChamber + ClearDeed (Legal & Property Intelligence), Haulix (fleet expense & mileage leakage control), Scholara X & Co-Lab (57-chapter CBSE Class 10 platform), Chennai Cadastral Survey Pipeline (Kilpauk–Purasaiwalkam PostGIS + Neo4j land mapping), MRRSP Culinary Works, and ClearTrade (Forex & bullion trading terminal, CRM, risk desk & double-entry GL ledger).",
   cta: {
     heading: "Ready to scope your bottleneck?",
     body: "Send a short note with the workflow slowing your team down—no deck required. I reply directly with scope, timeline, and next steps.",

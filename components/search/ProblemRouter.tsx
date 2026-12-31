@@ -145,6 +145,39 @@ const PROJECT_ROUTES: ProjectRoute[] = [
     ],
     href: '/projects/cadastral',
   },
+  {
+    slug: 'cleartrade',
+    title: 'ClearTrade',
+    tagline: 'Forex & bullion trading terminal, CRM, risk desk & double-entry ledger',
+    problem:
+      'Pitching a multi-asset brokerage workflow normally needs expensive liquidity sandboxes, backend stacks, and admin tooling before one order hits a ledger.',
+    solution:
+      'Zero-install browser suite combining a live Canvas 2D terminal, Trader’s Room (KYC & PSP simulator), CRM & Risk Desk (A-Book/B-Book), and balanced double-entry GL ledger with CSV export.',
+    stack: ['HTML5', 'Canvas 2D', 'Double-Entry GL', 'Vercel'],
+    keywords: [
+      'cleartrade',
+      'forex',
+      'bullion',
+      'xauusd',
+      'trading',
+      'terminal',
+      'brokerage',
+      'crm',
+      'risk desk',
+      'a-book',
+      'b-book',
+      'kyc',
+      'psp',
+      'ledger',
+      'double-entry',
+      'settlement',
+      'fintech',
+      'gold',
+      'margin',
+    ],
+    liveUrl: siteConfig.urls.cleartrade,
+    href: '/projects/cleartrade',
+  },
 ];
 
 function matchProject(rawQuery: string): ProjectRoute | null {
