@@ -4,7 +4,11 @@ import { readFileSync } from "node:fs";
 const { version } = JSON.parse(readFileSync("./package.json", "utf8")) as {
   version?: string;
 };
-const commitSha = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || "local";
+const commitSha =
+  (process.env.WORKERS_CI_COMMIT_SHA || process.env.VERCEL_GIT_COMMIT_SHA)?.slice(
+    0,
+    7,
+  ) || "local";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
