@@ -52,7 +52,7 @@ export default async function ProjectDetailPage({
   return (
     <article className="mx-auto max-w-4xl px-4 pt-28 pb-12 sm:px-6 sm:pt-32 sm:pb-16 space-y-10">
       <Link
-        href="/#builds"
+        href="/#systems"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -124,7 +124,7 @@ export default async function ProjectDetailPage({
       {nextProject ? (
         <div className="flex items-center justify-between border-t border-border pt-6">
           <Link
-            href="/#builds"
+            href="/#systems"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

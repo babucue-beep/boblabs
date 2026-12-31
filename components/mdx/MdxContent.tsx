@@ -2,7 +2,7 @@ import * as React from "react";
 
 function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
-  const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
+  const pattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let tokenIndex = 0;
@@ -12,7 +12,31 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
       parts.push(text.slice(lastIndex, match.index));
     }
     const token = match[0];
-    if (token.startsWith("**") && token.endsWith("**")) {
+    const linkMatch = token.startsWith("[") ? /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token) : null;
+    if (linkMatch) {
+      const [, label, rawHref] = linkMatch;
+      const href = rawHref.trim();
+      const isSafe =
+        href.startsWith("https://") ||
+        href.startsWith("http://") ||
+        href.startsWith("/");
+      if (isSafe) {
+        const isExternal = href.startsWith("http://") || href.startsWith("https://");
+        parts.push(
+          <a
+            key={`${keyPrefix}-a-${tokenIndex}`}
+            href={href}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+          >
+            {label}
+          </a>,
+        );
+      } else {
+        parts.push(label);
+      }
+    } else if (token.startsWith("**") && token.endsWith("**")) {
       parts.push(
         <strong key={`${keyPrefix}-b-${tokenIndex}`} className="font-semibold text-foreground">
           {token.slice(2, -2)}
