@@ -50,7 +50,7 @@ export default async function ProjectDetailPage({
   )}`;
 
   return (
-    <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 space-y-10">
+    <article className="mx-auto max-w-4xl px-4 pt-28 pb-12 sm:px-6 sm:pt-32 sm:pb-16 space-y-10">
       <Link
         href="/#builds"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"

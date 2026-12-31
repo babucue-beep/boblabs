@@ -23,7 +23,7 @@ export default function WhyBobPage() {
   )}`;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:space-y-16 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-6xl space-y-14 px-4 pt-28 pb-12 sm:space-y-16 sm:px-6 sm:pt-32 sm:pb-16">
       {/* Why Bob? Intro */}
       <header className="max-w-3xl space-y-4 border-b border-border pb-10">
         <Badge variant="accent">{whyBobConfig.badge}</Badge>
