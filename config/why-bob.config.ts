@@ -35,7 +35,7 @@ export const whyBobConfig = {
     {
       title: "Full Ownership & Zero Lock-In",
       description:
-        "Cloud hosting, databases, and API keys stay directly in your accounts from day one—with clean handoff across Haulix, Scholara X & Co-Lab, Chennai Cadastral Survey Pipeline, and MRRSP Culinary Works.",
+        "Cloud hosting, databases, and API keys stay directly in your accounts from day one—with clean handoff across the Clear Suite, Chennai Cadastral Survey Pipeline, Scholara X & Co-Lab, and Haulix.",
     },
   ],
   workflowTitle: "3-Step Workflow",
@@ -94,7 +94,7 @@ export const whyBobConfig = {
   ] satisfies DeliverableRow[],
   proofTitle: "Proof of Work",
   proofSubtitle:
-    "ClearChamber + ClearDeed (Legal & Property Intelligence), Haulix (fleet expense & mileage leakage control), Scholara X & Co-Lab (57-chapter CBSE Class 10 platform), Chennai Cadastral Survey Pipeline (Kilpauk–Purasaiwalkam PostGIS + Neo4j land mapping), MRRSP Culinary Works, and ClearTrade (Forex & bullion trading terminal, CRM, risk desk & double-entry GL ledger).",
+    "ClearChamber (legal intelligence), ClearDeed (property intelligence), ClearTrade (Forex & bullion trading terminal, CRM, risk desk & double-entry GL ledger), ClearNEET (calm NEET practice), Chennai Cadastral Survey Pipeline (PostGIS + Neo4j land mapping), Scholara X & Co-Lab (57-chapter CBSE Class 10 platform), and Haulix (fleet expense & mileage leakage control).",
   cta: {
     heading: "Ready to scope your bottleneck?",
     body: "Send a short note with the workflow slowing your team down—no deck required. I reply directly with scope, timeline, and next steps.",

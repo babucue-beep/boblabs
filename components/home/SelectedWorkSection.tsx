@@ -155,29 +155,6 @@ const SELECTED_PROJECTS: ProjectShowcaseItem[] = [
       "Repeatable Python ETL steps unifying TSLR extracts and TNREGINET encumbrance records.",
     ],
   },
-  {
-    id: "mrrsp-culinary-works",
-    title: "MrRSP Culinary Works",
-    status: "Live",
-    category: "F&B Consultancy",
-    before:
-      "Kitchen costing, recipes, and client consultancy deliverables were spread across disconnected spreadsheets and manual templates.",
-    after:
-      "One clean workspace turns food inputs into structured 5-tab Excel workbooks and ready-to-share client proposals.",
-    overview:
-      "Built for Cloud Nine F&B Consultancy to streamline recipe costing, kitchen planning, and client deliverables on any device.",
-    outcomes: [
-      "Generates clean 5-tab Excel workbooks directly from saved project data.",
-      "Works smoothly as an installable web app on phones and laptops.",
-      "Cuts repetitive manual formatting between client proposals.",
-    ],
-    stack: ["Next.js", "Supabase", "Gemini AI", "Excel Export", "PWA"],
-    blueprint: [
-      "Next.js Progressive Web App (PWA) backed by Supabase for client and menu data.",
-      "AI-assisted drafting and structuring powered by Gemini.",
-      "Automated 5-tab Excel workbook generation for consultancy handoffs.",
-    ],
-  },
 ];
 
 export function SelectedWorkSection() {

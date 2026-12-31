@@ -4,10 +4,17 @@ import * as React from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import {
+  SystemLogoBadge,
+  SystemWebThumbnail,
+  type SystemKey,
+} from "@/components/home/SystemCardMedia";
 
 interface SystemEntry {
+  key: SystemKey;
   index: string;
   name: string;
+  domain: string;
   status: string;
   category: string;
   problem: string;
@@ -23,10 +30,12 @@ interface SystemEntry {
 
 const SHIPPED_SYSTEMS: SystemEntry[] = [
   {
+    key: "clearchamber",
     index: "01",
     name: "ClearChamber",
+    domain: "clearchamber.vercel.app",
     status: "Live",
-    category: "Legal & Property Intelligence",
+    category: "Clear Suite · Legal Intelligence",
     accent: "orange",
     problem:
       "Chambers and citizens face high procedural risk across dense statutory codes and regional court wording like vaidha; generic chatbots hallucinate citations.",
@@ -41,10 +50,12 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     secondaryLabel: "Case study",
   },
   {
+    key: "cleardeed",
     index: "02",
     name: "ClearDeed",
+    domain: "cleardeed-chennai.vercel.app",
     status: "Live",
-    category: "Document Intelligence · PropTech",
+    category: "Clear Suite · Property Intelligence",
     accent: "mint",
     problem:
       "Brokers spend hours reading thick Tamil and English property deeds, risking missed open mortgages or broken parent-deed chains.",
@@ -59,25 +70,49 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     secondaryLabel: "Case study",
   },
   {
+    key: "cleartrade",
     index: "03",
-    name: "Haulix",
-    status: "Live",
-    category: "Fleet Operations · OCR",
-    accent: "mint",
+    name: "ClearTrade",
+    domain: "cleartrade-chi.vercel.app",
+    status: "Live Demo",
+    category: "Clear Suite · Trading Infrastructure",
+    accent: "orange",
     problem:
-      "Faded diesel slips, toll receipts, and trip notes pile up on WhatsApp, hiding fuel leakage and real per-trip profit until month-end.",
+      "Pitching a multi-asset brokerage workflow normally requires costly backend stacks, liquidity sandboxes, and heavy admin tools before a single trade settles through a ledger.",
     system:
-      "Mobile-first OCR pipeline extracting liters, rate, odometer, and vendor into strict Pydantic schemas paired with fuel-vs-km anomaly alerts and review queues.",
-    stack: ["Next.js", "FastAPI", "Gemini OCR", "Pydantic", "PostgreSQL"],
+      "Zero-install browser suite unifying a live Canvas 2D trading terminal (8 instruments, Candles/Area, Market/Limit/Stop, 1:1000 leverage), Trader's Room (KYC & PSP simulator), CRM & Risk Desk (A-Book/B-Book routing, margin alerts), and a balanced double-entry GL ledger with CSV export.",
+    stack: ["HTML5", "Vanilla JS", "Canvas 2D", "Double-Entry GL", "localStorage", "Vercel"],
     outcome:
-      "Replaces manual reconciliation with live trip margin visibility and early leakage detection.",
-    href: "/projects/haulix",
-    secondaryHref: "/projects/haulix",
+      "Deployed live at cleartrade-chi.vercel.app with zero upfront infrastructure cost, auto-filled demo login, and persistent browser state ready for instant stakeholder demos.",
+    href: "https://cleartrade-chi.vercel.app",
+    external: true,
+    secondaryHref: "/projects/cleartrade",
     secondaryLabel: "Case study",
   },
   {
+    key: "clearneet",
     index: "04",
+    name: "ClearNEET",
+    domain: "boblabs/projects/clearneet",
+    status: "Preview",
+    category: "Clear Suite · Calm NEET Practice",
+    accent: "mint",
+    problem:
+      "NEET prep apps overwhelm students with noisy dashboards and anxiety-inducing timers that make daily NCERT practice harder than the syllabus itself.",
+    system:
+      "Calm, fear-free Next.js student-first app bundling a full 66-question NCERT bank for standalone preview alongside a FastAPI + SQLite API and Supabase-ready schema.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "SQLite", "Supabase"],
+    outcome:
+      "Clean, distraction-free practice workspace with deep-linked navigation and LAN-ready mobile testing.",
+    href: "/projects/clearneet",
+    secondaryHref: "/projects/clearneet",
+    secondaryLabel: "Case study",
+  },
+  {
+    key: "scholara-x",
+    index: "05",
     name: "Scholara X & Co-Lab",
+    domain: "scholara-x-g61v.vercel.app",
     status: "Live",
     category: "EdTech · Eval Workflows",
     accent: "orange",
@@ -94,38 +129,22 @@ const SHIPPED_SYSTEMS: SystemEntry[] = [
     secondaryLabel: "Case study",
   },
   {
-    index: "05",
-    name: "MRRSP Culinary Works",
+    key: "haulix",
+    index: "06",
+    name: "Haulix",
+    domain: "boblabs/projects/haulix",
     status: "Live",
-    category: "Operations · F&B Consultancy",
+    category: "Fleet Operations · OCR",
     accent: "mint",
     problem:
-      "Recipe costing, kitchen planning, and client consultancy deliverables were fragmented across disconnected spreadsheets and manual templates.",
+      "Faded diesel slips, toll receipts, and trip notes pile up on WhatsApp, hiding fuel leakage and real per-trip profit until month-end.",
     system:
-      "Installable Next.js Progressive Web App backed by Supabase and Gemini structuring, generating clean 5-tab Excel workbooks directly from saved project data.",
-    stack: ["Next.js", "Supabase", "Gemini AI", "Excel Export", "PWA"],
+      "Mobile-first OCR pipeline extracting liters, rate, odometer, and vendor into strict Pydantic schemas paired with fuel-vs-km anomaly alerts and review queues.",
+    stack: ["Next.js", "FastAPI", "Gemini OCR", "Pydantic", "PostgreSQL"],
     outcome:
-      "Production workspace running smoothly on phones and laptops, removing repetitive manual formatting between client proposals.",
-    href: "/why-bob",
-    secondaryHref: "/#diagnose",
-    secondaryLabel: "Request similar",
-  },
-  {
-    index: "06",
-    name: "ClearTrade",
-    status: "Live Demo",
-    category: "FinTech · Trading Infrastructure",
-    accent: "orange",
-    problem:
-      "Pitching a multi-asset brokerage workflow normally requires costly backend stacks, liquidity sandboxes, and heavy admin tools before a single trade settles through a ledger.",
-    system:
-      "Zero-install browser suite unifying a live Canvas 2D trading terminal (8 instruments, Candles/Area, Market/Limit/Stop), Trader's Room (KYC & PSP simulator), CRM & Risk Desk (A-Book/B-Book routing, margin alerts), and a balanced double-entry GL ledger with CSV export.",
-    stack: ["HTML5", "Vanilla JS", "Canvas 2D", "Double-Entry GL", "localStorage", "Vercel"],
-    outcome:
-      "Deployed live at cleartrade-chi.vercel.app with zero upfront infrastructure cost and persistent browser state ready for instant stakeholder demos.",
-    href: "https://cleartrade-chi.vercel.app",
-    external: true,
-    secondaryHref: "/projects/cleartrade",
+      "Replaces manual reconciliation with live trip margin visibility and early leakage detection.",
+    href: "/projects/haulix",
+    secondaryHref: "/projects/haulix",
     secondaryLabel: "Case study",
   },
 ];
@@ -150,7 +169,7 @@ export function ShippedSystemsSection() {
           Built to run in production.
         </h2>
         <p className="mt-3 text-base leading-[1.65] text-[#94A3B8]">
-          Six live systems engineered for messy real-world records, daily operations, and verifiable accuracy—zero slideware.
+          The Clear Suite (ClearChamber, ClearDeed, ClearTrade, ClearNEET) alongside Scholara X &amp; Co-Lab and Haulix—zero slideware.
         </p>
       </motion.div>
 
@@ -200,10 +219,44 @@ export function ShippedSystemsSection() {
                   </span>
                 </div>
 
-                {/* Title */}
-                <h3 className="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-[#F8FAFC] sm:text-[1.75rem]">
-                  {item.name}
-                </h3>
+                {/* Title + Respective Logo */}
+                <div className="mt-4 flex items-center gap-3">
+                  <SystemLogoBadge systemKey={item.key} accent={item.accent} />
+                  <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#F8FAFC] sm:text-[1.75rem]">
+                    {item.name}
+                  </h3>
+                </div>
+
+                {/* Compact Web Thumbnail Preview */}
+                {item.href ? (
+                  item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 block"
+                      aria-label={`Open ${item.name} live preview`}
+                    >
+                      <SystemWebThumbnail
+                        systemKey={item.key}
+                        domain={item.domain}
+                        accent={item.accent}
+                      />
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="mt-4 block"
+                      aria-label={`View ${item.name} case study`}
+                    >
+                      <SystemWebThumbnail
+                        systemKey={item.key}
+                        domain={item.domain}
+                        accent={item.accent}
+                      />
+                    </Link>
+                  )
+                ) : null}
 
                 {/* Problem → System → Outcome */}
                 <dl className="mt-5 space-y-4 text-sm leading-[1.65]">
