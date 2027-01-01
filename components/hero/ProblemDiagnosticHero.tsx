@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { BookmarkCheck, Loader2, Terminal } from "lucide-react";
+import { BookmarkCheck, Loader2, MessageCircle, Terminal } from "lucide-react";
+import { siteConfig } from "@/config/site.config";
 
 interface QuickFixPlan {
   ref_id: string;
@@ -16,6 +17,8 @@ export function ProblemDiagnosticHero() {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [plan, setPlan] = React.useState<QuickFixPlan | null>(null);
+  const [contactName, setContactName] = React.useState("");
+  const [contactInfo, setContactInfo] = React.useState("");
   const [saving, setSaving] = React.useState(false);
   const [saved, setSaved] = React.useState(false);
   const [saveError, setSaveError] = React.useState<string | null>(null);
@@ -63,6 +66,10 @@ export function ProblemDiagnosticHero() {
     setSaving(true);
     setSaveError(null);
 
+    const noteParts: string[] = [];
+    if (contactName.trim()) noteParts.push(`Name: ${contactName.trim()}`);
+    if (contactInfo.trim()) noteParts.push(`Contact: ${contactInfo.trim()}`);
+
     try {
       const response = await fetch("/api/briefs", {
         method: "POST",
@@ -72,7 +79,7 @@ export function ProblemDiagnosticHero() {
           problem_text: plan.problem_text,
           quick_fix_summary: plan.quick_fix_summary,
           steps: plan.steps,
-          notes: "",
+          notes: noteParts.join(" | "),
         }),
       });
 
@@ -92,6 +99,16 @@ export function ProblemDiagnosticHero() {
       setSaving(false);
     }
   };
+
+  const whatsappHref = plan
+    ? `${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
+        `Hi Ram Bob, I ran a BobLabs diagnostic (${plan.ref_id}).\n\n` +
+          `Bottleneck: ${plan.problem_text}\n` +
+          (contactName.trim() ? `Name: ${contactName.trim()}\n` : "") +
+          (contactInfo.trim() ? `Contact: ${contactInfo.trim()}\n` : "") +
+          `\nWould love to discuss scoping this.`,
+      )}`
+    : siteConfig.contact.whatsapp;
 
   return (
     <section
@@ -143,7 +160,7 @@ export function ProblemDiagnosticHero() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5C1A] px-6 py-3 text-sm font-bold text-[#07090E] shadow-[0_0_24px_rgba(255,92,26,0.35)] transition hover:bg-[#FF7840] disabled:opacity-60"
+            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5C1A] px-6 py-3 text-sm font-bold text-[#07090E] shadow-[0_0_24px_rgba(255,92,26,0.35)] transition hover:bg-[#FF7840] disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -209,17 +226,38 @@ export function ProblemDiagnosticHero() {
             ))}
           </ol>
 
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(255,255,255,0.10)] pt-5">
+          <div className="mt-6 grid gap-3 border-t border-[rgba(255,255,255,0.10)] pt-5 sm:grid-cols-2">
+            <input
+              type="text"
+              value={contactName}
+              onChange={(event) => setContactName(event.target.value)}
+              disabled={saved}
+              placeholder="Your name (optional)"
+              aria-label="Your name"
+              className="min-h-[44px] w-full rounded-xl border border-[rgba(255,255,255,0.12)] bg-[rgba(7,9,14,0.65)] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/70 focus:border-[#00F0A8] focus:outline-none disabled:opacity-60"
+            />
+            <input
+              type="text"
+              value={contactInfo}
+              onChange={(event) => setContactInfo(event.target.value)}
+              disabled={saved}
+              placeholder="WhatsApp or email for follow-up"
+              aria-label="WhatsApp or email for follow-up"
+              className="min-h-[44px] w-full rounded-xl border border-[rgba(255,255,255,0.12)] bg-[rgba(7,9,14,0.65)] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/70 focus:border-[#00F0A8] focus:outline-none disabled:opacity-60"
+            />
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleSaveBrief}
               disabled={saving || saved}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#00F0A8] px-5 py-2.5 text-sm font-bold text-[#07090E] transition hover:bg-[#52F7C5] disabled:opacity-75"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#00F0A8] px-5 py-2.5 text-sm font-bold text-[#07090E] transition hover:bg-[#52F7C5] disabled:opacity-75"
             >
               {saved ? (
                 <>
                   <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
-                  Saved to client_briefs
+                  Brief Saved
                 </>
               ) : saving ? (
                 <>
@@ -231,12 +269,25 @@ export function ProblemDiagnosticHero() {
               )}
             </button>
 
-            {saved ? (
-              <span className="text-xs text-[#94A3B8]">
-                Keep <span className="font-mono text-[#00F0A8]">{plan.ref_id}</span> handy when you reach out.
-              </span>
-            ) : null}
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#FF5C1A]/60 bg-[#FF5C1A]/15 px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] transition hover:border-[#FF5C1A] hover:bg-[#FF5C1A] hover:text-[#07090E]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Send on WhatsApp →
+            </a>
           </div>
+
+          {saved ? (
+            <p className="mt-3 text-xs text-[#94A3B8]">
+              Saved under <span className="font-mono text-[#00F0A8]">#{plan.ref_id}</span>.{" "}
+              {contactInfo.trim()
+                ? "We'll follow up shortly."
+                : "Keep this ref ID handy or tap WhatsApp to chat directly."}
+            </p>
+          ) : null}
 
           {saveError ? (
             <p role="alert" className="mt-3 text-sm text-red-300">

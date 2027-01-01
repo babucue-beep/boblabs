@@ -1,7 +1,7 @@
 import type { ThemeId } from "@/config/themes.config";
 import type { ToneId } from "@/config/tones.config";
 
-const DEFAULT_SITE_URL = "https://boblabs.vercel.app";
+const DEFAULT_SITE_URL = "https://boblabs-flame.vercel.app";
 
 function resolveSiteUrl(raw?: string): string {
   const trimmed = raw?.trim();
