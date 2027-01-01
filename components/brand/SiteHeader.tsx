@@ -6,19 +6,16 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
-import { WorkspaceDrawer } from "@/components/workspace/WorkspaceDrawer";
 
 const DRAWER_LINKS = [
   { label: "Systems", index: "01", href: "/#systems" },
   { label: "Why Bob", index: "02", href: "/why-bob" },
   { label: "Live Console", index: "03", href: "/#diagnose" },
-  { label: "Control", index: "04", href: "/control" },
 ] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = React.useState(false);
-  const [workspaceOpen, setWorkspaceOpen] = React.useState(false);
 
   React.useEffect(() => {
     setMenuOpen(false);
@@ -113,7 +110,7 @@ export function SiteHeader() {
                     type="button"
                     onClick={() => setMenuOpen(false)}
                     aria-label="Close menu"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(255,255,255,0.14)] text-[#F8FAFC] transition-colors hover:border-[#FF5C1A] hover:text-[#FF5C1A]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.14)] text-[#F8FAFC] transition-colors hover:border-[#FF5C1A] hover:text-[#FF5C1A]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -153,16 +150,15 @@ export function SiteHeader() {
               </div>
 
               <div className="space-y-4 border-t border-[rgba(255,255,255,0.12)] pt-5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    setWorkspaceOpen(true);
-                  }}
-                  className="w-full cursor-pointer rounded-full border border-[rgba(255,255,255,0.14)] bg-[rgba(14,19,28,0.8)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F8FAFC] transition-colors hover:border-[#00F0A8]/65 hover:text-[#00F0A8]"
+                <a
+                  href={siteConfig.contact.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#FF5C1A] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#07090E] transition-colors hover:bg-[#FF7840]"
                 >
-                  Open Quick Workspace
-                </button>
+                  Message on WhatsApp →
+                </a>
                 <p className="font-mono text-[11px] tracking-wide text-[#94A3B8]">
                   Chennai, India · IST–GST Overlap
                 </p>
@@ -171,11 +167,6 @@ export function SiteHeader() {
           </div>
         ) : null}
       </AnimatePresence>
-
-      <WorkspaceDrawer
-        open={workspaceOpen}
-        onClose={() => setWorkspaceOpen(false)}
-      />
     </>
   );
 }

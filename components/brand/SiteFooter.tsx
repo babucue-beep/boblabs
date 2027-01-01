@@ -24,14 +24,14 @@ export function SiteFooter() {
           © {year} Bob-Labs · v{version} ({sha})
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#94A3B8]">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#94A3B8]">
           {siteConfig.socials.map((social) => (
             <a
               key={social.key}
               href={social.href}
               target={social.href.startsWith("http") ? "_blank" : undefined}
               rel={social.href.startsWith("http") ? "noreferrer" : undefined}
-              className="transition-colors hover:text-[#00F0A8]"
+              className="inline-flex min-h-[40px] items-center px-1 transition-colors hover:text-[#00F0A8]"
             >
               {social.label}
             </a>
